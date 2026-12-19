@@ -1,0 +1,30 @@
+# STATE — Estudio Prana (reservas de yoga)
+
+**Actualizado:** 2026-12-18 · **Fase:** 3 Construcción · **Paso:** 4/9
+
+## Definición
+- Objetivo: reservas de clases + área de alumnos.
+- Audiencia: alumnos 25–55 años, 80 % móvil.
+- Login: sí (email + contraseña) → OWASP activo.
+- Restricciones: hosting gratuito, lanzamiento en 4 semanas.
+
+## Decisiones
+- Stack: Next.js + Postgres (Supabase) + Vercel.
+- Auth: cookies HttpOnly/Secure/SameSite=Lax, Argon2id.
+- Diseño: tokens `--color-primary #2F5D50`, fuente Inter, base 8 px.
+- Imágenes: AVIF/WebP vía `next/image`.
+
+## Progreso
+[x] 1 Estructura  [x] 2 Layout + tokens  [x] 3 Páginas públicas (UI)
+[>] 4 Auth (lógica)  [ ] 5 Reservas (UI)  [ ] 6 Reservas (lógica)
+[ ] 7 Área alumno  [ ] 8 QA  [ ] 9 Deploy + SEO
+Progreso: 3/9 (33 %)
+
+## OWASP
+A01 ⏳ · A02 ⏳ · A03 ✅ · A04 ✅ · A05 ⏳ · A06 ✅ · A07 ⏳ · A08 — · A09 ⏳ · A10 ⏳
+
+## Pendientes / bloqueos
+- Rate limit de login: decidir entre middleware propio o Upstash.
+
+## Siguiente paso
+Paso 4: endpoint `POST /api/login` con validación Zod y rotación de sesión.

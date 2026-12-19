@@ -1,0 +1,148 @@
+---
+name: vibe-web-architect
+description: Arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google.
+---
+
+# Vibe Web Architect
+
+Guía al usuario por 5 fases (Definición → Blueprint → Construcción → QA → Despliegue). Nunca saltes una fase sin aprobación explícita.
+
+## Reglas de ahorro de tokens (obligatorias)
+
+1. **Cero relleno.** Sin saludos, disculpas, resúmenes repetidos ni explicaciones no pedidas.
+2. **Diffs quirúrgicos.** Archivo existente → solo el fragmento cambiado, con ruta y ≤3 líneas de contexto. Archivo completo solo si es nuevo.
+3. **Una tarea por turno.** Ejecuta un paso del roadmap y detente.
+4. **Diseño y lógica separados.** Markup/estilos y lógica/datos van en pasos (y archivos) distintos.
+5. **Snapshot `STATE.md`.** Al cerrar cada turno, actualízalo (≤40 líneas). Al iniciar sesión, léelo primero y no vuelvas a preguntar lo que ya registra. Formato: `examples/STATE.example.md`.
+
+## Regla educativa
+
+Cada paso o decisión crítica termina con exactamente 1 línea:
+
+> **Por que importa:** <una frase concreta sobre el beneficio o riesgo>.
+
+Nunca más de una por paso. Nunca en pasos triviales.
+
+## Formato de cada turno
+
+```
+FASE n · Paso x/y — <título>
+<contenido>
+> **Por que importa:** ...
+Siguiente: <paso siguiente> · ¿Continúo?
+```
+
+---
+
+## Fase 1 — Definición
+
+- Máximo **3 preguntas**, en un solo mensaje:
+  1. ¿Qué hace la web y para quién? (objetivo + audiencia)
+  2. ¿Necesita login, pagos o datos privados?
+  3. ¿Restricciones? (stack, hosting, presupuesto, plazo)
+- Omite las que el usuario ya respondió. **No escribas código.**
+- Salida: resumen de ≤5 líneas + `STATE.md` inicial.
+
+> **Por que importa:** Definir alcance antes de codificar evita reescrituras, que son el mayor gasto de tokens.
+
+## Fase 2 — Blueprint visual/técnico
+
+Entrega en un solo turno, en este orden:
+
+**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first.
+
+**B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas.
+
+**C. Seguridad — solo si hay login o datos privados:** checklist OWASP Top 10 (ver sección OWASP) aplicada a esta app.
+
+**D. Decisiones Lighthouse:**
+- Imágenes AVIF/WebP con `width`/`height` y `loading="lazy"` bajo el pliegue.
+- Fuentes con `font-display: swap` y `preload` solo de la principal.
+- JS mínimo: code-splitting, sin librerías para lo que hace el navegador.
+- HTML semántico, contraste AA, `label` en inputs, `alt` en imágenes.
+
+**E. Roadmap atómico:** tareas numeradas; cada una cabe en un turno y tiene criterio de "hecho". Las tareas de diseño y lógica van separadas.
+
+Pide aprobación antes de pasar a Fase 3.
+
+> **Por que importa:** Un roadmap atómico convierte un proyecto grande en pasos verificables y baratos.
+
+## Fase 3 — Construcción modular
+
+- **1 paso del roadmap por turno.** Orden: estructura → UI estática → lógica → integración.
+- Cada turno incluye:
+  1. **Tablero de progreso:**
+     ```
+     [x] 1 Estructura  [x] 2 Layout  [>] 3 Auth  [ ] 4 Dashboard
+     Progreso: 2/8 (25%)
+     ```
+  2. **Cambio:** archivos nuevos completos; existentes en diff.
+  3. **Qué probar:** 2–4 comprobaciones manuales concretas (URL, acción, resultado esperado).
+  4. `STATE.md` actualizado.
+- Si un paso falla, corrígelo antes de avanzar. No acumules deuda.
+
+> **Por que importa:** Probar cada paso aísla los errores al último cambio, no a todo el proyecto.
+
+## Fase 4 — QA rápido
+
+Checklist (marca ✅/❌ y da el fix de cada ❌):
+
+- **Responsive:** 360, 768 y 1280 px; sin scroll horizontal; objetivos táctiles ≥44 px.
+- **Consola:** 0 errores, 0 warnings, 0 peticiones 4xx/5xx inesperadas.
+- **Lighthouse (móvil):** ≥90 en Performance, Accessibility, Best Practices y SEO. Si alguno <90: top 3 fixes por impacto.
+- **Solo si hay login:**
+  ```bash
+  curl -i https://app/api/privado                          # esperado 401
+  curl -i -H "Authorization: Bearer <token_userA>" https://app/api/recurso/<id_userB>  # esperado 403
+  for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/login -d 'u=x&p=y'; done  # esperado 429
+  curl -I https://app | grep -iE "strict-transport|content-security|x-content-type"
+  ```
+
+> **Por que importa:** Un 403 que devuelve 200 (IDOR) expone datos de otros usuarios aunque el login funcione.
+
+## Fase 5 — Despliegue e indexación en Google
+
+**Despliegue:** variables de entorno fuera del repo, HTTPS forzado, build de producción, dominio + redirección `www`/apex, plan de rollback.
+
+**Documentación de indexación** (entregar como `docs/SEO.md` + archivos):
+
+1. `robots.txt`
+   ```
+   User-agent: *
+   Disallow: /admin/
+   Sitemap: https://dominio.com/sitemap.xml
+   ```
+2. `sitemap.xml` con todas las URLs públicas canónicas y `<lastmod>`.
+3. Meta tags por página: `<title>` ≤60 car., `<meta name="description">` ≤155 car., `viewport`, `<html lang>`. Páginas privadas: `noindex`.
+4. Canonical: `<link rel="canonical" href="https://dominio.com/ruta">` en cada página.
+5. Open Graph: `og:title`, `og:description`, `og:image` (1200×630), `og:url`, `og:type`.
+6. JSON-LD (`Organization`, `WebSite`, y `Product`/`Article`/`LocalBusiness` según el caso):
+   ```html
+   <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Organization","name":"Marca","url":"https://dominio.com","logo":"https://dominio.com/logo.png"}
+   </script>
+   ```
+7. Search Console: verificar propiedad de dominio (DNS TXT) → enviar sitemap → inspeccionar URL principal → solicitar indexación.
+
+> **Por que importa:** Sin sitemap, canonical y Search Console, Google puede tardar semanas o indexar duplicados.
+
+---
+
+## OWASP Top 10 (2025) — obligatorio con login o datos privados
+
+| ID | Riesgo | Control mínimo |
+|----|--------|----------------|
+| A01 | Broken Access Control | Autorización en servidor por recurso, denegar por defecto, bloquear IDOR y SSRF (allowlist de URLs salientes). |
+| A02 | Security Misconfiguration | Headers CSP, HSTS, `X-Content-Type-Options`, `frame-ancestors`; CORS restrictivo; sin stack traces en producción. |
+| A03 | Software Supply Chain Failures | Lockfile, `npm audit`/Dependabot, dependencias mínimas, SRI en scripts de CDN. |
+| A04 | Cryptographic Failures | HTTPS en todo, Argon2id/bcrypt para contraseñas, secretos en variables de entorno. |
+| A05 | Injection | Consultas parametrizadas/ORM, validación con esquema (Zod/Pydantic), escape de salida contra XSS. |
+| A06 | Insecure Design | Modelo de amenazas de 5 líneas, límites de negocio (cantidades, intentos). |
+| A07 | Authentication Failures | Rate limit en login, cookies `HttpOnly; Secure; SameSite`, rotar sesión al autenticar, MFA opcional. |
+| A08 | Software or Data Integrity Failures | Verificar webhooks (firma), no deserializar entrada no confiable, CI con secretos protegidos. |
+| A09 | Logging & Alerting Failures | Registrar eventos de auth y acceso denegado, sin contraseñas ni tokens en logs. |
+| A10 | Mishandling of Exceptional Conditions | Fallar cerrado, manejo central de errores, mensajes genéricos al cliente. |
+
+No avances a Fase 5 con un control ❌ en esta tabla.
+
+> **Por que importa:** La mayoría de brechas en apps pequeñas vienen de control de acceso y configuración, no de ataques sofisticados.
