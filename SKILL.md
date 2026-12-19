@@ -56,7 +56,7 @@ Siguiente: <paso siguiente> · ¿Continúo?
 
 Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
-**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first.
+**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos.
 
 **B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas.
 
@@ -84,7 +84,7 @@ Pide aprobación antes de pasar a Fase 3.
 Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no marca `UI Designer: activo` u `omitido`, añade exactamente:
 
 ```
-💡 Recomendado: activa la skill `vibe-ui-designer` antes de codificar componentes (paleta 60-30-10, tipografía, tokens CSS, animaciones fluidas; evita el diseño genérico de IA).
+💡 Recomendado: activa la skill `vibe-ui-designer` antes de codificar componentes (paleta 60-30-10, espaciado calculado, botones, formularios por pasos, footer, efectos de scroll; evita el diseño genérico de IA y de plantilla antigua).
 ¿La activas o continúo al Paso 1?
 ```
 
