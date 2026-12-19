@@ -1,5 +1,7 @@
 # Arch_web
 
+![Versión](https://img.shields.io/badge/versión-1.0.0-1C2B36) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1C2B36) ![Compatible](https://img.shields.io/badge/compatible-Claude%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor%20%C2%B7%20ChatGPT-B84F1F)
+
 Skill para asistentes de IA (Claude, Gemini, ChatGPT, Cursor, Antigravity) que convierte el "vibe coding" en un proceso ordenado: te lleva **de la idea al despliegue en 5 fases**, con seguridad OWASP, rate limiting, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
 
 Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visual (paleta, tipografía, tokens CSS, animaciones) antes de programar la interfaz.
@@ -133,8 +135,16 @@ Arch_web/
 ├── companions/vibe-ui-designer/SKILL.md  Skill compañera de diseño
 ├── prompts/quick-start.md                Versión compacta para chats web (<200 palabras)
 ├── examples/STATE.example.md             Ejemplo de snapshot de progreso
-└── install.sh                            Instalador local (Claude / Antigravity)
+├── install.sh                            Instalador local (Claude / Antigravity)
+├── CHANGELOG.md                          Historial de versiones
+└── LICENSE                               Licencia MIT
 ```
+
+## Contribuir
+
+1. Abre un issue describiendo la mejora o el fallo (con el prompt usado y la respuesta obtenida).
+2. Cambios en las skills: diffs pequeños, una regla por commit, mensajes en formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
+3. Prueba el cambio con `install.sh` en una sesión nueva antes de abrir el pull request y anótalo en `CHANGELOG.md`.
 
 ## Licencia
 

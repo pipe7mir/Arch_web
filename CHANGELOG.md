@@ -1,0 +1,42 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan aquí.
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
+
+## [1.0.0] - 2026-12-18
+
+### Añadido
+- `vibe-ui-designer`: catálogo de 5 estilos visuales por rubro con rasgo firma, principios de diseño de producto premium y paso de componentes (botones en 3 niveles, formularios por pasos horizontales, footer limpio).
+- `vibe-ui-designer`: espaciado con escala de 8 px y proporción 1:2:4, efectos de scroll sutiles, validación con contenido real y bloque de responsividad y diseño responsable.
+- `arch-web`: el blueprint limita la landing a 6 secciones y exige formularios por pasos con más de 5 campos.
+- `CHANGELOG.md` y `.gitattributes`.
+
+## [0.3.0] - 2026-12-18
+
+### Añadido
+- Skill compañera `vibe-ui-designer` en `companions/`.
+- `install.sh` para Claude (`~/.claude/skills`) y Antigravity (`~/.gemini/config/skills`).
+- Rate limiting en las Fases 2, 3 y 4, y handoff obligatorio a `vibe-ui-designer` cuando el proyecto tiene interfaz.
+- Licencia MIT y `.gitignore`.
+
+### Cambiado
+- Proyecto renombrado a **Arch_web**; la skill principal pasa a llamarse `arch-web`.
+- README reescrito con guía de uso, flujo por fases e instalación por plataforma.
+
+## [0.2.0] - 2026-12-18
+
+### Cambiado
+- Reglas aclaradas tras la autoevaluación: excepción a "una tarea por turno", ubicación de "Por que importa", blueprint de máx. 80 líneas, manejo de peticiones urgentes en Fase 1.
+- `robots.txt` sin rutas privadas y `sitemap.xml` generado desde el router.
+- OWASP A01 exige RLS o Security Rules con BaaS.
+
+## [0.1.0] - 2026-12-18
+
+### Añadido
+- Skill inicial `vibe-web-architect`: ciclo de 5 fases, reglas de ahorro de tokens, `STATE.md`, OWASP Top 10 (2025), Lighthouse 90+ e indexación en Google.
+- `prompts/quick-start.md` y `examples/STATE.example.md`.
+
+[1.0.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.0.0
+[0.3.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.3.0
+[0.2.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.2.0
+[0.1.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.1.0
