@@ -53,7 +53,7 @@ Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visu
 Vive en [`companions/vibe-ui-designer/`](companions/vibe-ui-designer/SKILL.md) y **se instala junto a `arch-web`**.
 
 - **Cuándo actúa:** al terminar la Fase 2, si el proyecto tiene interfaz, `arch-web` recomienda activarla. También puedes llamarla sola: *"define la paleta y los tokens de mi web"*.
-- **Qué entrega:** paleta 60-30-10 con contraste AA, escala tipográfica, `styles/tokens.css`, reglas de animación y una checklist contra el diseño genérico de IA.
+- **Qué entrega:** un estilo visual elegido según el rubro (premium minimal, sistema amable, tech dinámico, editorial cálido o corporativo sobrio) con un rasgo firma propio, paleta 60-30-10 con contraste AA, escala tipográfica fluida, espaciado calculado (escala de 8 px y proporción 1:2:4), botones en 3 niveles, formularios por pasos horizontales, footer limpio, efectos de scroll sutiles, `styles/tokens.css` y una checklist contra el diseño genérico de IA y de plantilla antigua.
 - **Es opcional:** si dices "omitir" o ya tienes diseño, el flujo sigue directo a la Fase 3.
 
 ---

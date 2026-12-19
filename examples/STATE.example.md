@@ -14,7 +14,7 @@
 - Diseño: tokens `--color-primary #2F5D50`, fuente Inter, base 8 px.
 - Imágenes: AVIF/WebP vía `next/image`.
 - Rate limiting: aplica — middleware Next.js + Upstash: `/api/login` 5/min por IP, `/api/reservas` 10/min por usuario, `/api/contacto` 3/min por IP.
-- UI Designer: activo
+- UI Designer: activo · Estilo: Editorial cálido · Rasgo firma: fotografía de taller con luz natural y pies de foto
 
 ## Progreso
 [x] 1 Estructura  [x] 2 Layout + tokens  [x] 3 Páginas públicas (UI)
