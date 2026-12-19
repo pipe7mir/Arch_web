@@ -1,76 +1,141 @@
-# vibe-web-architect
+# Arch_web
 
-Skill universal que convierte a tu asistente de IA en un arquitecto web: te lleva de la idea al despliegue en 5 fases, con seguridad OWASP, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
+Skill para asistentes de IA (Claude, Gemini, ChatGPT, Cursor, Antigravity) que convierte el "vibe coding" en un proceso ordenado: te lleva **de la idea al despliegue en 5 fases**, con seguridad OWASP, rate limiting, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
 
-## Qué resuelve
+Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visual (paleta, tipografía, tokens CSS, animaciones) antes de programar la interfaz.
 
-| Problema del vibe coding | Solución |
+---
+
+## ¿Qué es y para qué sirve?
+
+`arch-web` es un conjunto de instrucciones (`SKILL.md`) que el asistente lee y sigue. No es una librería ni genera código por sí misma: **cambia cómo trabaja tu asistente** cuando le pides una web.
+
+| Sin Arch_web | Con Arch_web |
 |---|---|
-| El modelo reescribe archivos enteros | Diffs quirúrgicos |
-| Se pierde el contexto entre sesiones | Snapshot `STATE.md` |
-| Código sin plan | Blueprint + roadmap atómico |
-| Apps con login inseguras | Checklist OWASP Top 10 obligatoria |
-| Web lenta o invisible en Google | Lighthouse 90+ e indexación documentada |
+| Pides "hazme una app" y recibes 500 líneas de golpe | Primero 3 preguntas, luego un plan, luego código paso a paso |
+| El modelo reescribe archivos enteros en cada cambio | Solo diffs del fragmento cambiado |
+| Cada sesión nueva olvida el proyecto | `STATE.md` guarda fase, decisiones y progreso |
+| Login sin protección real | Checklist OWASP Top 10 obligatoria |
+| Formularios y APIs de IA abiertos al abuso | Rate limiting desde el plan, verificado con `429` |
+| Diseño genérico "hecho con IA" | Handoff a `vibe-ui-designer` antes de construir |
+| Web lenta o invisible en Google | Lighthouse 90+ y guía de indexación |
+
+## ¿Qué hacer con ella? (flujo de uso)
+
+1. **Instálala** (ver abajo) y abre una conversación nueva.
+2. **Pide tu web con normalidad**, por ejemplo: *"Quiero una web para mi taller con área de clientes"*. La skill se activa sola.
+3. **Responde las 3 preguntas** de la Fase 1. Aún no habrá código.
+4. **Revisa y aprueba el Blueprint** (Fase 2): páginas, stack, seguridad, rate limiting y roadmap.
+5. **Activa `vibe-ui-designer`** cuando te lo sugiera (o di "omitir").
+6. **Avanza paso a paso** en la Fase 3 diciendo `continúa`. Prueba lo que te indique cada paso.
+7. **Pasa el QA** (Fase 4) y **despliega** (Fase 5) con la documentación SEO.
+8. **Guarda `STATE.md`** en tu proyecto: si abres otra sesión, el asistente retoma desde ahí.
+
+### Las 5 fases
+
+| Fase | Qué pasa | Qué haces tú |
+|---|---|---|
+| 1. Definición | Máx. 3 preguntas, sin código | Responder (o decir "usa los defaults") |
+| 2. Blueprint | Plan visual/técnico, OWASP, rate limiting, Lighthouse, roadmap | Aprobar o pedir cambios |
+| → Handoff | Sugiere `vibe-ui-designer` si hay interfaz | Activarla u omitirla |
+| 3. Construcción | 1 paso por turno, tablero de progreso y "qué probar" | Probar y decir `continúa` |
+| 4. QA | Responsive, consola, Lighthouse 90+, 401/403/429 | Ejecutar las pruebas indicadas |
+| 5. Despliegue | HTTPS, entorno, robots.txt, sitemap, meta tags, JSON-LD, Search Console | Publicar y enviar el sitemap |
+
+### Comandos útiles
+
+`continúa` · `estado` (muestra STATE.md) · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
+
+---
+
+## Skill compañera: `vibe-ui-designer`
+
+Vive en [`companions/vibe-ui-designer/`](companions/vibe-ui-designer/SKILL.md) y **se instala junto a `arch-web`**.
+
+- **Cuándo actúa:** al terminar la Fase 2, si el proyecto tiene interfaz, `arch-web` recomienda activarla. También puedes llamarla sola: *"define la paleta y los tokens de mi web"*.
+- **Qué entrega:** paleta 60-30-10 con contraste AA, escala tipográfica, `styles/tokens.css`, reglas de animación y una checklist contra el diseño genérico de IA.
+- **Es opcional:** si dices "omitir" o ya tienes diseño, el flujo sigue directo a la Fase 3.
+
+---
 
 ## Instalación
 
-**Claude Code**
+### Claude Code y app de escritorio de Claude (Mac/Linux)
+
 ```bash
-git clone https://github.com/<usuario>/vibe-web-architect ~/.claude/skills/vibe-web-architect
+git clone https://github.com/pipe7mir/Arch_web.git ~/Arch_web
 ```
-Por proyecto: `.claude/skills/vibe-web-architect/`. Se activa sola por la `description`.
 
-**Claude.ai / app de escritorio**
-Comprime la carpeta en `.zip` → Configuración → Capacidades → Skills → Subir.
-
-**Gemini CLI**
-Copia la carpeta al proyecto y añade en `GEMINI.md`:
+```bash
+~/Arch_web/install.sh claude
 ```
-@./vibe-web-architect/SKILL.md
-```
-Gemini web: pega `prompts/quick-start.md` en las instrucciones de un Gem.
 
-**Cursor**
-Crea `.cursor/rules/vibe-web-architect.mdc`:
+El script enlaza ambas skills en `~/.claude/skills/` (`arch-web` y `vibe-ui-designer`). Abre una sesión nueva para que se carguen. Comprueba con `/skills` o preguntando *"¿qué skills tienes?"*.
+
+### Antigravity
+
+```bash
+~/Arch_web/install.sh antigravity
+```
+
+Enlaza ambas en `~/.gemini/config/skills/` (skills globales de Antigravity CLI e IDE). Por proyecto, copia las carpetas a `.agent/skills/`.
+
+### Claude.ai (web)
+
+Comprime por separado la raíz del repo (`arch-web.zip`) y `companions/vibe-ui-designer` (`vibe-ui-designer.zip`) → Configuración → Capacidades → Skills → Subir cada zip.
+
+### Gemini CLI
+
+En el `GEMINI.md` de tu proyecto (usa la ruta absoluta donde clonaste el repo):
+```
+@/ruta/a/Arch_web/SKILL.md
+@/ruta/a/Arch_web/companions/vibe-ui-designer/SKILL.md
+```
+
+### Cursor
+
+Crea `.cursor/rules/arch-web.mdc`:
 ```
 ---
 description: Arquitecto web por fases (planificar, construir, QA, desplegar)
 alwaysApply: false
 ---
-@vibe-web-architect/SKILL.md
+@/ruta/a/Arch_web/SKILL.md
+```
+Repite con `vibe-ui-designer.mdc` apuntando a `companions/vibe-ui-designer/SKILL.md`.
+
+### ChatGPT, Gemini web o cualquier chat
+
+Pega [`prompts/quick-start.md`](prompts/quick-start.md) como primer mensaje o en las instrucciones de un Proyecto, GPT o Gem.
+
+---
+
+## Ejemplo
+
+```
+Tú:  Hazme ya una app con login de clientes para mi negocio en Next.js
+
+IA:  FASE 1 · Definición
+     1. ¿Qué tipo de negocio es y qué harán los clientes al entrar?
+     2. ¿Qué datos personales o de pago se guardan? ¿Se registran solos o los das de alta tú?
+     3. ¿Hosting, presupuesto y plazo?
+     > **Por que importa:** Saber qué datos ve cada cliente define el control de acceso.
+     Siguiente: Fase 2 · Blueprint · ¿Respondes?
 ```
 
-**Antigravity**
-Copia la carpeta a `.agent/skills/vibe-web-architect/` (proyecto) o `~/.gemini/antigravity/skills/` (global).
-
-**ChatGPT y cualquier chat web**
-Pega `prompts/quick-start.md` como primer mensaje o en las instrucciones de un Proyecto/GPT.
-
-## Uso
-
-```
-Quiero una web para mi estudio de yoga con reservas y área de alumnos.
-```
-
-Respuesta esperada (Fase 1):
-```
-FASE 1 · Definición
-1. ¿Las reservas requieren pago online?
-2. ¿Qué datos guardarás de cada alumno?
-3. ¿Stack u hosting preferido?
-> **Por que importa:** Login + datos personales activa la checklist OWASP desde el diseño.
-```
-
-Comandos útiles: `continúa`, `estado`, `pasa a fase N`, `QA`, `despliega`.
+Formato del snapshot de progreso: [`examples/STATE.example.md`](examples/STATE.example.md).
 
 ## Estructura
 
 ```
-SKILL.md                 Skill completa
-prompts/quick-start.md   Versión compacta (<200 palabras)
-examples/STATE.example.md  Formato del snapshot
+Arch_web/
+├── SKILL.md                              Skill principal (arch-web)
+├── companions/vibe-ui-designer/SKILL.md  Skill compañera de diseño
+├── prompts/quick-start.md                Versión compacta para chats web (<200 palabras)
+├── examples/STATE.example.md             Ejemplo de snapshot de progreso
+└── install.sh                            Instalador local (Claude / Antigravity)
 ```
 
 ## Licencia
 
-MIT
+[MIT](LICENSE)

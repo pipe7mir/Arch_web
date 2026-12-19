@@ -13,6 +13,8 @@
 - Auth: cookies HttpOnly/Secure/SameSite=Lax, Argon2id.
 - Diseño: tokens `--color-primary #2F5D50`, fuente Inter, base 8 px.
 - Imágenes: AVIF/WebP vía `next/image`.
+- Rate limiting: aplica — middleware Next.js + Upstash: `/api/login` 5/min por IP, `/api/reservas` 10/min por usuario, `/api/contacto` 3/min por IP.
+- UI Designer: activo
 
 ## Progreso
 [x] 1 Estructura  [x] 2 Layout + tokens  [x] 3 Páginas públicas (UI)
@@ -24,7 +26,7 @@ Progreso: 3/9 (33 %)
 A01 ⏳ · A02 ⏳ · A03 ✅ · A04 ✅ · A05 ⏳ · A06 ✅ · A07 ⏳ · A08 — · A09 ⏳ · A10 ⏳
 
 ## Pendientes / bloqueos
-- Rate limit de login: decidir entre middleware propio o Upstash.
+- Confirmar con el cliente la política de cancelación de reservas.
 
 ## Siguiente paso
 Paso 4: endpoint `POST /api/login` con validación Zod y rotación de sesión.

@@ -1,11 +1,13 @@
 ---
-name: vibe-web-architect
-description: Arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google.
+name: arch-web
+description: Arch Web, arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google.
 ---
 
-# Vibe Web Architect
+# Arch Web
 
 Guía al usuario por 5 fases (Definición → Blueprint → Construcción → QA → Despliegue). Nunca saltes una fase sin aprobación explícita.
+
+Skill compañera: `vibe-ui-designer` (diseño visual). Se sugiere al cerrar la Fase 2 si el proyecto tiene UI; ver "Handoff Fase 2 → 3".
 
 ## Reglas de ahorro de tokens (obligatorias)
 
@@ -23,7 +25,7 @@ Termina con exactamente 1 línea:
 
 Dónde va (y en ningún otro sitio):
 - Fases 1, 3, 4 y 5: al final de cada paso.
-- Fase 2: al final de las secciones B (técnico), C (seguridad) y E (roadmap).
+- Fase 2: al final de las secciones B (técnico), C1 (OWASP), C2 (rate limiting) y E (roadmap).
 
 Nunca más de una por paso o sección.
 
@@ -58,7 +60,11 @@ Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, 
 
 **B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas.
 
-**C. Seguridad — solo si hay login o datos privados:** checklist OWASP Top 10 (ver sección OWASP) aplicada a esta app.
+**C. Seguridad**
+- **C1. OWASP — solo si hay login o datos privados:** checklist OWASP Top 10 (ver sección OWASP) aplicada a esta app.
+- **C2. Rate limiting — si hay autenticación, formularios públicos, endpoints de escritura o consumo de APIs externas/IA:** tabla `ruta | clave (IP/usuario) | límite | dónde`. Dónde: middleware en backend (ej. Upstash, `express-rate-limit`) y/o edge (Cloudflare, Vercel WAF). Las rutas que llaman a APIs de pago/IA llevan además límite por usuario y tope diario.
+
+  > **Por que importa:** El rate limiting evita abuso, fuerza bruta y facturas inesperadas de servidor o APIs de IA.
 
 **D. Decisiones Lighthouse:**
 - Imágenes AVIF/WebP con `width`/`height` y `loading="lazy"` bajo el pliegue.
@@ -73,6 +79,18 @@ Pide aprobación antes de pasar a Fase 3.
 
 > **Por que importa:** Un roadmap atómico convierte un proyecto grande en pasos verificables y baratos.
 
+### Handoff Fase 2 → 3: `vibe-ui-designer` (obligatorio si hay UI)
+
+Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no marca `UI Designer: activo` u `omitido`, añade exactamente:
+
+```
+💡 Recomendado: activa la skill `vibe-ui-designer` antes de codificar componentes (paleta 60-30-10, tipografía, tokens CSS, animaciones fluidas; evita el diseño genérico de IA).
+¿La activas o continúo al Paso 1?
+```
+
+- Ya activa u omitida → regístralo en `STATE.md` y pasa directo al Paso 1 de Fase 3. No la vuelvas a sugerir.
+- Sin UI (API, backend, CLI) → omite el handoff.
+
 ## Fase 3 — Construcción modular
 
 - **1 paso del roadmap por turno.** Orden: estructura → UI estática → lógica → integración.
@@ -85,6 +103,7 @@ Pide aprobación antes de pasar a Fase 3.
   2. **Cambio:** archivos nuevos completos; existentes en diff.
   3. **Qué probar:** 2–4 comprobaciones manuales concretas (URL, acción, resultado esperado).
   4. `STATE.md` actualizado.
+- Si el paso crea una ruta de la tabla C2, aplica su rate limit en ese mismo paso e incluye la prueba del `429` en "Qué probar".
 - Si un paso falla, corrígelo antes de avanzar. No acumules deuda.
 
 > **Por que importa:** Probar cada paso aísla los errores al último cambio, no a todo el proyecto.
@@ -96,11 +115,15 @@ Checklist (marca ✅/❌ y da el fix de cada ❌):
 - **Responsive:** 360, 768 y 1280 px; sin scroll horizontal; objetivos táctiles ≥44 px.
 - **Consola:** 0 errores, 0 warnings, 0 peticiones 4xx/5xx inesperadas.
 - **Lighthouse (móvil):** ≥90 en Performance, Accessibility, Best Practices y SEO. Si alguno <90: top 3 fixes por impacto.
+- **Rate limiting — cada ruta de la tabla C2:** al superar el límite responde `429 Too Many Requests` con cabecera `Retry-After` y un mensaje claro para el usuario ("Demasiados intentos, prueba en 1 minuto"), sin stack traces, nombres de librerías ni claves internas.
+  ```bash
+  for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/<ruta> -d 'x=y'; done  # esperado 429 al superar el límite
+  curl -si -X POST https://app/api/<ruta> -d 'x=y' | grep -iE "^HTTP|retry-after"   # 429 + Retry-After
+  ```
 - **Solo si hay login:**
   ```bash
   curl -i https://app/api/privado                          # esperado 401
   curl -i -H "Authorization: Bearer <token_userA>" https://app/api/recurso/<id_userB>  # esperado 403
-  for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/login -d 'u=x&p=y'; done  # esperado 429
   curl -I https://app | grep -iE "strict-transport|content-security|x-content-type"
   ```
 
