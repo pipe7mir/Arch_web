@@ -3,10 +3,20 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.2.0] - 2026-12-20
 
 ### Añadido
+- `arch-web`: **ciclo de vida del software completo** (`references/ciclo-de-vida.md`) con 6 fases: se añade la **Fase 6 · Operación y mantenimiento** (errores, disponibilidad, analítica, copias de seguridad, dependencias y `docs/MANUAL.md` para el cliente). Cada fase entrega sus artefactos: repositorio, `README`, `.env.example`, `docs/BLUEPRINT.md`, `docs/API.md`, `docs/DECISIONES.md`, `docs/QA.md`, `docs/RUNBOOK.md`, `CHANGELOG.md` y etiqueta `v1.0.0`.
+- `arch-web`: **modularidad obligatoria** (`references/modularidad.md`): límites de tamaño por tipo de archivo, carpetas por funcionalidad, CSS en módulos, sin estilos en línea estáticos, componentes compartidos (`Section`, `Button`) y todo el texto en `content/`.
+- `assets/check-modularidad.sh`: script que detecta archivos demasiado grandes, estilos en línea y texto escrito a mano en componentes; sale con error para bloquear la CI.
+- `assets/ci.yml` y `assets/lighthouserc.json`: integración continua (lint, tipos, modularidad, pruebas, build, auditoría, Playwright y Lighthouse con el presupuesto D).
+- Pruebas por niveles (unitarias, integración, extremo a extremo), un commit por paso con Conventional Commits y los comandos `deshaz` y `vuelve al paso N`.
 - `arch-web`: **el servidor decide** (`references/backend.md`). Precios, totales, descuentos, stock, roles, `userId` y estados de pago nunca vienen del frontend; el cliente solo envía intención y referencias. Incluye contrato de API por endpoint en el blueprint, esquema estricto contra asignación masiva, dinero en enteros, precio congelado en el pedido, roles leídos de la base de datos, pagos solo por webhook firmado, idempotencia y pruebas de manipulación en el QA.
+
+### Cambiado
+- El Paso 1 de la construcción monta siempre la base: carpetas, `styles/` en módulos, primitivas, CI y control de modularidad.
+- QA (Fase 4) con modularidad, pruebas y CI en verde; `vibe-ui-designer` exige CSS en módulos y detecta brillos del producto borrados por el quitafondos.
+- README, quick-start y `STATE.example.md` actualizados al ciclo de 6 fases.
 
 ## [1.1.0] - 2026-12-20
 
@@ -88,6 +98,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Skill inicial `vibe-web-architect`: ciclo de 5 fases, reglas de ahorro de tokens, `STATE.md`, OWASP Top 10 (2025), Lighthouse 90+ e indexación en Google.
 - `prompts/quick-start.md` y `examples/STATE.example.md`.
 
+[1.2.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.2.0
 [1.1.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.1.0
 [1.0.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.0.0
 [0.3.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.3.0

@@ -53,7 +53,7 @@ Con las respuestas, lee `references/estilos.md` y:
    ```
    📦 Para el escaparate, prepara cada producto en PNG con fondo transparente, recortado, mín. 2000 px en el lado largo, misma luz y ángulo en todos, y sin sombra ni restos de suelo o fondo (la web genera la sombra). La web los publicará optimizados en WebP/AVIF.
    ```
-   Revisa cada PNG sobre fondo claro y oscuro: si hay halos, manchas de suelo o bordes dentados, pide otro recorte (o límpialo) antes de publicarlo.
+   Revisa cada PNG sobre fondo claro y oscuro: si hay halos, manchas de suelo, bordes dentados o **brillos del objeto comidos por el quitafondos** (partes claras del producto que quedaron transparentes), pide otro recorte (o límpialo) antes de publicarlo.
 
 > **Por que importa:** Un estilo elegido por necesidad del cliente y un rasgo firma constante dan identidad propia en lugar de una plantilla neutra.
 
@@ -111,7 +111,7 @@ Lee `references/componentes.md` y copia de `assets/` lo que aplique. Lo esencial
 
 ## Paso 6 — Tokens CSS
 
-Copia `assets/tokens.css` a `styles/tokens.css` y sustituye los valores por los del estilo, la paleta y la tipografía elegidos. Mantén los nombres de las variables (los componentes de `assets/` dependen de ellos). Si hay cambio de tema, completa `[data-theme="dark"]` con contraste AA comprobado; nunca un tema "invertido" automático.
+Copia `assets/tokens.css` a `styles/tokens.css` y sustituye los valores por los del estilo, la paleta y la tipografía elegidos. Mantén los nombres de las variables (los componentes de `assets/` dependen de ellos). El resto del CSS va en módulos pequeños (`base`, `layout`, `utilities`, `motion` y un archivo por componente, máx. 300 líneas cada uno; según las reglas de modularidad de arch-web): nunca un `globals.css` gigante ni estilos en línea estáticos. Si hay cambio de tema, completa `[data-theme="dark"]` con contraste AA comprobado; nunca un tema "invertido" automático.
 
 > **Por que importa:** Con tokens, cambiar la marca es editar un archivo y no cientos de componentes.
 

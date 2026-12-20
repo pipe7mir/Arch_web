@@ -16,6 +16,8 @@ Checklist (marca ✅/❌ y da el fix de cada ❌):
   for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/<ruta> -d 'x=y'; done  # esperado 429 al superar el límite
   curl -si -X POST https://app/api/<ruta> -d 'x=y' | grep -iE "^HTTP|retry-after"   # 429 + Retry-After
   ```
+- **Modularidad y contenido:** `bash scripts/check-modularidad.sh src` sin ❌ (archivos dentro de límite, sin estilos en línea estáticos, sin texto escrito a mano en componentes). Revisa que todas las secciones usen `<Section>` con el mismo tratamiento bajo el pliegue.
+- **Pruebas y CI:** unitarias, de integración y extremo a extremo en verde (`references/ciclo-de-vida.md` → sección 3); el último commit de `main` con la CI en verde.
 - **Manipulación (si hay backend):** ejecuta las pruebas de `references/backend.md` → sección 4. Precio, total, descuento, rol o `userId` inyectados deben dar `400`/`403` o ser ignorados; un webhook sin firma no marca nada como pagado.
 - **Solo si hay login:**
   ```bash

@@ -1,8 +1,8 @@
 # Arch_web
 
-![Versión](https://img.shields.io/badge/versión-1.1.0-1C2B36) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1C2B36) ![Compatible](https://img.shields.io/badge/compatible-Claude%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor%20%C2%B7%20ChatGPT-B84F1F)
+![Versión](https://img.shields.io/badge/versión-1.2.0-1C2B36) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1C2B36) ![Compatible](https://img.shields.io/badge/compatible-Claude%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor%20%C2%B7%20ChatGPT-B84F1F)
 
-Skill para asistentes de IA (Claude, Gemini, ChatGPT, Cursor, Antigravity) que convierte el "vibe coding" en un proceso ordenado: te lleva **de la idea al despliegue en 5 fases**, con seguridad OWASP, rate limiting, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
+Skill para asistentes de IA (Claude, Gemini, ChatGPT, Cursor, Antigravity) que convierte el "vibe coding" en un proceso de ingeniería: aplica **el ciclo de vida del software completo en 6 fases**, de la idea a la operación. El resultado es código modular en archivos pequeños, backend seguro (el servidor decide precios y roles), pruebas, CI, versiones, seguridad OWASP, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
 
 Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visual (paleta, tipografía, tokens CSS, animaciones) antes de programar la interfaz.
 
@@ -21,6 +21,9 @@ Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visu
 | Formularios y APIs de IA abiertos al abuso | Rate limiting desde el plan, verificado con `429` |
 | Diseño genérico "hecho con IA" | Handoff a `vibe-ui-designer` antes de construir |
 | Web lenta o invisible en Google | Lighthouse 90+ y guía de indexación |
+| Un `globals.css` de 1.500 líneas y componentes gigantes | Archivos pequeños con límites medidos por un script en la CI |
+| Precios y roles enviados desde el navegador | El servidor calcula precios y lee roles; el frontend solo pide |
+| Código sin pruebas, sin historial ni plan de mantenimiento | Git, commit por paso, pruebas, CI, versiones, runbook y manual del cliente |
 
 ## ¿Qué hacer con ella? (flujo de uso)
 
@@ -31,8 +34,9 @@ Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visu
 5. **Revisa y aprueba el Blueprint** (Fase 2): páginas, stack, seguridad, rate limiting y roadmap.
 6. **Activa `vibe-ui-designer`** cuando te lo sugiera (o di "omitir").
 7. **Avanza paso a paso** en la Fase 3 diciendo `continúa`. Prueba lo que te indique cada paso.
-8. **Pasa el QA** (Fase 4) y **despliega** (Fase 5) con la documentación SEO.
-9. **Guarda `STATE.md`** en tu proyecto: si abres otra sesión, el asistente retoma desde ahí.
+8. **Pasa el QA** (Fase 4) y **despliega** (Fase 5) con la documentación SEO y el runbook.
+9. **Opera y mantén** (Fase 6): monitorización, copias de seguridad, actualizaciones y manual para el cliente.
+10. **Guarda `STATE.md`** en tu proyecto: si abres otra sesión, el asistente retoma desde ahí.
 
 ### Dos modos de trabajo
 
@@ -59,20 +63,27 @@ Las opciones llegan así; respondes con el número (`2`), combinando (`1 con lo 
 
 **Todo lo que se ve, funciona:** cada funcionalidad se construye completa y se prueba en el QA; si no se implementa, no aparece. Nada de iconos de adorno ni botones "próximamente".
 
-### Las 5 fases
+### Las 6 fases del ciclo de vida
 
-| Fase | Qué pasa | Qué haces tú |
-|---|---|---|
-| 1. Definición | Máx. 3 preguntas, sin código | Responder (o decir "usa los defaults") |
-| 2. Blueprint | Plan visual/técnico, OWASP, rate limiting, Lighthouse, roadmap | Aprobar o pedir cambios |
-| → Handoff | Sugiere `vibe-ui-designer` si hay interfaz | Activarla u omitirla |
-| 3. Construcción | 1 paso por turno, tablero de progreso y "qué probar" | Probar y decir `continúa` |
-| 4. QA | Responsive, consola, Lighthouse 90+, 401/403/429 | Ejecutar las pruebas indicadas |
-| 5. Despliegue | HTTPS, entorno, robots.txt, sitemap, meta tags, JSON-LD, Search Console | Publicar y enviar el sitemap |
+| Fase | Qué pasa | Qué entrega | Qué haces tú |
+|---|---|---|---|
+| 1. Definición | Máx. 3 preguntas, sin código | Repositorio git, `README`, `.env.example`, `STATE.md` | Responder (o decir "usa los defaults") |
+| 2. Blueprint | Plan visual/técnico, contrato de API, OWASP, rate limiting, rendimiento, carpetas por funcionalidad, roadmap | `docs/BLUEPRINT.md`, `docs/API.md`, `docs/DECISIONES.md` | Aprobar o pedir cambios |
+| → Handoff | Sugiere `vibe-ui-designer` si hay interfaz | Sistema visual y `tokens.css` | Activarla u omitirla |
+| 3. Construcción | 1 paso por turno; el Paso 1 monta la base (carpetas, CSS en módulos, primitivas, CI) | Un commit por paso con sus pruebas y el control de modularidad | Probar y decir `continúa` |
+| 4. QA | Responsive, Lighthouse 90+, presupuesto, manipulación de precios y roles, 401/403/429, modularidad, pruebas y CI | `docs/QA.md` | Ejecutar las pruebas indicadas |
+| 5. Despliegue | HTTPS, entornos, rollback, robots.txt, sitemap, meta, JSON-LD, Search Console | `v1.0.0`, `CHANGELOG.md`, `docs/SEO.md`, `docs/RUNBOOK.md` | Publicar y enviar el sitemap |
+| 6. Operación | Errores, disponibilidad, analítica, copias de seguridad, dependencias | `docs/MANUAL.md` para el cliente | Revisar alertas; cada mejora vuelve a una mini Fase 1 |
+
+### Calidad del código que genera
+
+- **Archivos pequeños:** rutas de 150 líneas como máximo, componentes de 250 y CSS de 300; carpetas por funcionalidad; `styles/` en módulos; sin estilos en línea estáticos; todo el texto en `content/`. Lo comprueba [`assets/check-modularidad.sh`](assets/check-modularidad.sh) en cada paso y en la CI.
+- **Backend seguro:** el frontend solo envía intención (`productId`, cantidad, código de cupón); precios, totales, roles, `userId` y estados de pago los decide el servidor. El QA intenta manipularlos.
+- **Pruebas y CI:** unitarias, de integración y extremo a extremo; [`assets/ci.yml`](assets/ci.yml) ejecuta lint, tipos, modularidad, pruebas, build, auditoría y Lighthouse con el presupuesto de [`assets/lighthouserc.json`](assets/lighthouserc.json).
 
 ### Comandos útiles
 
-`continúa` · `estado` (muestra STATE.md) · `modo auto` · `modo guiado` · `opciones` (pide alternativas para la decisión actual) · `añade <funcionalidad>` · `quita <funcionalidad>` · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
+`continúa` · `estado` (muestra STATE.md) · `deshaz` (revierte el último paso) · `vuelve al paso N` · `modo auto` · `modo guiado` · `opciones` (pide alternativas para la decisión actual) · `añade <funcionalidad>` · `quita <funcionalidad>` · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
 
 ---
 
@@ -160,8 +171,9 @@ Formato del snapshot de progreso: [`examples/STATE.example.md`](examples/STATE.e
 ```
 Arch_web/
 ├── SKILL.md                              Skill principal (arch-web): el flujo
-├── references/                           Detalle por fase: backend, funcionalidades, rendimiento, OWASP, QA, SEO
-├── assets/                               Código listo: Speculation Rules
+├── references/                           Detalle por fase: ciclo de vida, modularidad, backend, funcionalidades,
+│                                         rendimiento, OWASP, QA, SEO
+├── assets/                               Código listo: CI, Lighthouse CI, control de modularidad, Speculation Rules
 ├── companions/vibe-ui-designer/
 │   ├── SKILL.md                          Skill compañera de diseño: el flujo
 │   ├── references/                       Estilos, composición, hero, componentes, movimiento, checklist

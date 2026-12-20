@@ -1,0 +1,39 @@
+# CI · arch-web → cópialo a .github/workflows/ci.yml
+# Ajusta los nombres de los scripts a tu package.json (lint, typecheck, test, test:e2e, build, start).
+# Copia también assets/lighthouserc.json a la raíz y assets/check-modularidad.sh a scripts/.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Modularidad y contenido
+        run: bash scripts/check-modularidad.sh src
+      - run: npm test
+      - run: npm run build
+      - name: Auditoría de dependencias
+        run: npm audit --audit-level=high
+      - name: Pruebas extremo a extremo
+        run: npx playwright install --with-deps chromium && npm run test:e2e
+      - name: Lighthouse (presupuesto D)
+        run: npx --yes @lhci/cli@0.14.x autorun

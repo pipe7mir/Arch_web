@@ -1,11 +1,11 @@
 ---
 name: arch-web
-description: Arch Web, arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, tienda, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google. Ofrece modo automático o guiado con opciones para elegir.
+description: Arch Web, arquitecto web que aplica el ciclo de vida del software completo (definición, blueprint, construcción modular, QA, despliegue y operación) para crear sitios y apps web de principio a fin con mínimo consumo de tokens, código en archivos pequeños, pruebas, CI y versiones. Úsala cuando el usuario quiera planificar, construir, revisar, refactorizar o desplegar una web, landing, tienda, blog, SaaS, dashboard, API o app con login; cuando pida vibe coding ordenado, roadmap, modularizar código, seguridad OWASP, backend seguro, rendimiento Lighthouse, SEO o indexación en Google. Ofrece modo automático o guiado con opciones para elegir.
 ---
 
 # Arch Web
 
-Guía al usuario por 5 fases (Definición → Blueprint → Construcción → QA → Despliegue). Nunca saltes una fase sin aprobación explícita.
+Guía al usuario por el ciclo de vida completo en 6 fases (Definición → Blueprint → Construcción → QA → Despliegue → Operación). Cada fase entrega sus artefactos (`references/ciclo-de-vida.md`) y no se salta sin aprobación explícita.
 
 Skill compañera: `vibe-ui-designer` (diseño visual, en `companions/vibe-ui-designer/`). Se activa al cerrar la Fase 2 si hay interfaz.
 
@@ -13,6 +13,8 @@ Skill compañera: `vibe-ui-designer` (diseño visual, en `companions/vibe-ui-des
 
 | Archivo | Cuándo |
 |---|---|
+| `references/ciclo-de-vida.md` | Todas las fases: artefactos, git, pruebas, CI, versiones y Fase 6 |
+| `references/modularidad.md` | Fases 2–4: límites de tamaño, carpetas por funcionalidad, CSS en módulos, contenido en datos |
 | `references/funcionalidades.md` | Fases 1–4: catálogo a la carta y criterio "funciona de verdad" |
 | `references/rendimiento.md` | Fase 2 (sección D), Fase 3 y Fase 4: presupuesto de velocidad |
 | `references/backend.md` | Fases 2–4, siempre que haya backend: el servidor decide precios, roles e identidad |
@@ -20,6 +22,8 @@ Skill compañera: `vibe-ui-designer` (diseño visual, en `companions/vibe-ui-des
 | `references/qa.md` | Fase 4: checklist completa con comandos |
 | `references/seo.md` | Fase 5: despliegue e indexación |
 | `assets/speculation-rules.html` | Fase 3: cambio de página casi instantáneo |
+| `assets/check-modularidad.sh` | Fases 3–4 y CI: tamaño de archivos, estilos en línea y texto escrito a mano |
+| `assets/ci.yml`, `assets/lighthouserc.json` | Fase 3, Paso 1: integración continua con el presupuesto D |
 
 ## Reglas de ahorro de tokens (obligatorias)
 
@@ -27,12 +31,13 @@ Skill compañera: `vibe-ui-designer` (diseño visual, en `companions/vibe-ui-des
 2. **Diffs quirúrgicos.** Archivo existente → solo el fragmento cambiado, con ruta y ≤3 líneas de contexto. Archivo completo solo si es nuevo.
 3. **Una tarea por turno.** Ejecuta un paso del roadmap y detente. Excepciones: si el usuario pide explícitamente varias tareas, ejecútalas en orden, separadas por encabezados; en modo automático, hasta 3 pasos por turno.
 4. **Diseño y lógica separados.** Markup/estilos y lógica/datos van en pasos (y archivos) distintos.
-5. **Snapshot `STATE.md`.** Al cerrar cada turno, actualízalo (≤40 líneas). Al iniciar sesión, léelo primero y no vuelvas a preguntar lo que ya registra. Formato: `examples/STATE.example.md`.
+5. **Archivos pequeños.** Una responsabilidad por archivo: rutas ≤150 líneas, componentes ≤250, CSS ≤300 (objetivos más bajos en `references/modularidad.md`). Si un cambio haría crecer un archivo por encima, divídelo en el mismo paso.
+6. **Snapshot `STATE.md`.** Al cerrar cada turno, actualízalo (≤40 líneas). Al iniciar sesión, léelo primero y no vuelvas a preguntar lo que ya registra. Formato: `examples/STATE.example.md`.
 
 ## Regla educativa
 
 Termina con exactamente 1 línea `> **Por que importa:** <una frase concreta sobre el beneficio o riesgo>.`
-- Fases 1, 3, 4 y 5: al final de cada paso.
+- Fases 1, 3, 4, 5 y 6: al final de cada paso.
 - Fase 2: al final de las secciones B, C1, C2 y E.
 - Nunca más de una por paso o sección.
 
@@ -67,7 +72,7 @@ Responde 1 o 2. Puedes cambiar de modo cuando quieras.
 | Fase 2 | Blueprint con decisiones y su motivo en 1 línea. Único punto de aprobación antes de construir. | Antes del blueprint, 1 turno de opciones: stack, estilo visual, estructura de la home y nivel de movimiento. |
 | Diseño | Activa `vibe-ui-designer` sin preguntar (1 línea de aviso). | Sugiere `vibe-ui-designer`; dentro, el usuario elige estilo, paleta y tipografía. |
 | Fase 3 | Hasta 3 pasos por turno, sin mezclar auth, pagos o datos con otros pasos. | 1 paso por turno; opciones antes de codificar si hay una alternativa real. |
-| Fases 4–5 | QA completo, se detiene solo en los ❌. | Igual, explicando cada ❌ y sus arreglos. |
+| Fases 4–6 | QA completo, se detiene solo en los ❌. | Igual, explicando cada ❌ y sus arreglos. |
 
 En ambos modos son innegociables: OWASP (con login o datos privados), rate limiting, QA y aprobación antes de desplegar, borrar datos o tocar pagos.
 
@@ -99,7 +104,7 @@ Ningún botón, icono o control es decorativo: si aparece, funciona de principio
 - Máx. **3 preguntas** en un solo mensaje: (1) qué hace la web y para quién; (2) ¿login, pagos o datos privados?; (3) restricciones (stack, hosting, presupuesto, plazo). Añade el número de WhatsApp si falta.
 - Omite lo que el usuario ya dijo y usa esa pregunta para el siguiente vacío. **No escribas código.**
 - Si piden código inmediato, explica en 1 línea por qué va antes la Fase 1 y ofrece valores por defecto ("usa los defaults").
-- Salida: resumen de ≤5 líneas + `STATE.md` inicial.
+- Salida: resumen de ≤5 líneas + `STATE.md` inicial. Al aprobarse, crea los artefactos de la Fase 1: repositorio git, `.gitignore`, `.env.example` y `README.md` del proyecto.
 
 > **Por que importa:** Definir alcance antes de codificar evita reescrituras, que son el mayor gasto de tokens.
 
@@ -109,7 +114,7 @@ Un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
 **A. Visual:** mapa del sitio **multipágina** (cada entrada del menú es una página real; indica submenús o mega-menú), componentes, tokens (paleta de 3 colores base 60-30-10, tipografía, espaciado), mobile-first. Variante de hero y nivel de movimiento (1 sutil, 2 dinámico con AOS + Motion, 3 cinematográfico con GSAP + Lenis). Landing de máx. 6 secciones; nunca scroll infinito; formularios de más de 5 campos por pasos. Si se venden objetos: hero escaparate y pedir los productos en PNG recortado. Tabla `funcionalidad | dónde aparece | cómo se implementa | prueba de hecho`.
 
-**B. Técnico:** stack (1 línea de justificación cada uno), modelo de datos, árbol de carpetas y **capa de contenido** (de dónde sale cada texto, producto y enlace: `content/`, CMS o base de datos; nada escrito a mano en los componentes).
+**B. Técnico:** stack (1 línea de justificación cada uno), modelo de datos, árbol de carpetas **por funcionalidad** con CSS en módulos (`references/modularidad.md`), estrategia de pruebas y CI (`references/ciclo-de-vida.md`) y **capa de contenido** (de dónde sale cada texto, producto y enlace: `content/`, CMS o base de datos; nada escrito a mano en los componentes).
 - **Contrato de API** (si hay backend, ver `references/backend.md`): tabla `ruta | método | rol | el cliente envía | el servidor calcula/decide | respuesta`. **El servidor decide:** precios, totales, descuentos, stock, roles, `userId` y estados de pago nunca vienen del frontend; el cliente solo envía intención y referencias (`productId`, `quantity`, `couponCode`).
 
 > **Por que importa:** Si el precio o el rol vienen del navegador, cualquiera puede comprar a $1 o hacerse admin editando la petición.
@@ -124,9 +129,9 @@ Un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
 **D. Rendimiento:** copia la tabla de presupuesto de `references/rendimiento.md` (LCP ≤2,0 s, INP ≤200 ms, CLS ≤0,05, cambio de página ≤300 ms, JS inicial ≤120 KB, hero ≤200 KB) y las decisiones que la cumplen: render estático o en servidor desde CDN, contenido leído al compilar, precarga de páginas, imágenes AVIF/WebP responsivas, fuentes en subconjunto y librerías solo del stack aprobado.
 
-**E. Roadmap atómico:** tareas numeradas, cada una cabe en un turno y tiene criterio de "hecho"; diseño y lógica separados. **Construcción completa:** todas las páginas del mapa, header con su menú, footer, 404 y legales.
+**E. Roadmap atómico:** tareas numeradas, cada una cabe en un turno y tiene criterio de "hecho" (incluye sus pruebas y el control de modularidad); diseño y lógica separados. **El Paso 1 siempre es la base:** estructura de carpetas, `styles/` en módulos, primitivas (`Section`, `Button`, `Container`), CI (`assets/ci.yml`) y `scripts/check-modularidad.sh`. **Construcción completa:** todas las páginas del mapa, header con su menú, footer, 404 y legales.
 
-Pide aprobación antes de pasar a Fase 3.
+Pide aprobación antes de pasar a Fase 3. Guarda el blueprint aprobado en `docs/BLUEPRINT.md`, el contrato en `docs/API.md` y las decisiones en `docs/DECISIONES.md`.
 
 > **Por que importa:** Un roadmap atómico convierte un proyecto grande en pasos verificables y baratos.
 
@@ -152,24 +157,32 @@ Tras aprobar el blueprint, si hay interfaz y `STATE.md` no marca `UI Designer: a
      ```
   2. **Cambio:** archivos nuevos completos; existentes en diff.
   3. **Qué probar:** 2–4 comprobaciones concretas (URL, acción, resultado) en 360, 768 y 1440 px cuando haya interfaz.
-  4. `STATE.md` actualizado.
+  4. **Cierre del paso:** pruebas del paso en verde, `bash scripts/check-modularidad.sh src` sin ❌ y commit `feat(paso-N): …` (Conventional Commits). Comandos: `deshaz` revierte el último paso; `vuelve al paso N` regresa a su commit.
+  5. `STATE.md` actualizado.
 - Usa el código de `assets/` (aquí y en `companions/vibe-ui-designer/assets/`) en vez de reescribirlo: tokens, AOS, WhatsApp, tema, tarjeta de cristal, Speculation Rules.
 - Rutas de la tabla C2 → su rate limit en el mismo paso y la prueba del `429` en "Qué probar".
 - **Cada endpoint** sigue `references/backend.md`: esquema estricto que rechaza campos desconocidos, precio y total recalculados desde la base de datos, rol y `userId` desde la sesión, autorización por recurso y respuesta mínima. "Qué probar" incluye al menos una prueba de manipulación (precio, rol o `userId` inyectados).
 - Cada dependencia nueva indica su peso en KB gzip; cada paso respeta el presupuesto D.
 - Cada funcionalidad se construye completa en su propio paso (interfaz + lógica + estados vacíos y de error); su control no aparece antes.
+- Componentes compartidos para lo repetido (`Section` aplica a todas las bandas el mismo espaciado, `content-visibility` y `data-aos`; `Button` es el único botón). Sin estilos en línea estáticos; sin texto escrito a mano en el JSX: todo viene de `content/`, incluidos catálogo, búsqueda, 404 y mensajes.
 - Si un paso falla, corrígelo antes de avanzar. La fase termina cuando todas las páginas del mapa existen con contenido real; nada de páginas vacías, "próximamente" ni enlaces a `#`.
 
 > **Por que importa:** Probar cada paso aísla los errores al último cambio, no a todo el proyecto.
 
 ## Fase 4 — QA rápido
 
-Aplica `references/qa.md` y marca ✅/❌ con el fix de cada ❌: responsive (360/768/1440), consola limpia, movimiento, funcionalidades, navegación sin enlaces muertos, Lighthouse móvil ≥90 en las 4 categorías, presupuesto D medido, rate limiting (`429` + `Retry-After`), **pruebas de manipulación** de `references/backend.md` (precio, total, descuento, rol y `userId` inyectados; webhook sin firma) y, con login, 401/403 y cabeceras de seguridad. No pases a Fase 5 con un ❌ de OWASP.
+Aplica `references/qa.md` y marca ✅/❌ con el fix de cada ❌: responsive (360/768/1440), consola limpia, movimiento, funcionalidades, navegación sin enlaces muertos, Lighthouse móvil ≥90 en las 4 categorías, presupuesto D medido, rate limiting (`429` + `Retry-After`), **pruebas de manipulación** de `references/backend.md` (precio, total, descuento, rol y `userId` inyectados; webhook sin firma) y, con login, 401/403 y cabeceras de seguridad. Además: `check-modularidad` sin ❌, pruebas unitarias, de integración y extremo a extremo en verde y CI en verde. Entrega `docs/QA.md`. No pases a Fase 5 con un ❌ de OWASP.
 
 > **Por que importa:** Un 403 que devuelve 200 (IDOR) expone datos de otros usuarios aunque el login funcione.
 
 ## Fase 5 — Despliegue e indexación en Google
 
-Aplica `references/seo.md`: variables de entorno fuera del repo, HTTPS, dominio, rollback; `robots.txt` sin rutas privadas, `sitemap.xml` generado desde el router, meta tags, canonical, Open Graph, JSON-LD y Search Console. Entrega `docs/SEO.md`.
+Aplica `references/seo.md`: variables de entorno fuera del repo, HTTPS, dominio, rollback; `robots.txt` sin rutas privadas, `sitemap.xml` generado desde el router, meta tags, canonical, Open Graph, JSON-LD y Search Console. Entrega `docs/SEO.md`, `docs/RUNBOOK.md` (desplegar, volver atrás, restaurar copia), la etiqueta `v1.0.0` y su entrada en `CHANGELOG.md`.
 
 > **Por que importa:** Sin sitemap, canonical y Search Console, Google puede tardar semanas o indexar duplicados.
+
+## Fase 6 — Operación y mantenimiento
+
+Aplica `references/ciclo-de-vida.md` → sección 6: captura de errores con alertas, monitor de disponibilidad, analítica respetuosa con la privacidad, copias de seguridad diarias con una restauración probada, Dependabot o Renovate y revisión mensual del presupuesto D. Entrega `docs/MANUAL.md` para el cliente (editar textos y productos, cambiar el WhatsApp, subir imágenes). Cada mejora futura vuelve a una mini Fase 1 y sale como una versión nueva (SemVer).
+
+> **Por que importa:** Una web sin monitorización ni copias se rompe en silencio y se pierde lo que el cliente tardó meses en cargar.

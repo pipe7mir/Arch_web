@@ -13,6 +13,7 @@
 - Auth: cookies HttpOnly/Secure/SameSite=Lax, Argon2id.
 - Diseño: `styles/tokens.css` · Fraunces (titulares, calidez de taller) + Source Sans 3 (texto legible) · base 8 px.
 - Imágenes: AVIF/WebP vía `next/image`.
+- Ciclo de vida: repo GitHub · commit por paso · CI (lint, tipos, modularidad, Vitest, Playwright, Lighthouse) · docs/ BLUEPRINT, API, DECISIONES.
 - Rate limiting: aplica — middleware Next.js + Upstash: `/api/login` 5/min por IP, `/api/reservas` 10/min por usuario, `/api/contacto` 3/min por IP.
 - Funcionalidades: reservas, cuenta de alumno, cambio de tema, WhatsApp, búsqueda (quitada el 2026-12-15: pocas páginas).
 - Paleta: base1 #F4EFE6 (60) · base2 #2F5D50 (30) · disruptivo #A8481B (10).
