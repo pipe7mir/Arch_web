@@ -3,6 +3,11 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+- `arch-web`: **el servidor decide** (`references/backend.md`). Precios, totales, descuentos, stock, roles, `userId` y estados de pago nunca vienen del frontend; el cliente solo envía intención y referencias. Incluye contrato de API por endpoint en el blueprint, esquema estricto contra asignación masiva, dinero en enteros, precio congelado en el pedido, roles leídos de la base de datos, pagos solo por webhook firmado, idempotencia y pruebas de manipulación en el QA.
+
 ## [1.1.0] - 2026-12-20
 
 ### Añadido

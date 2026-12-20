@@ -15,6 +15,7 @@ Skill compañera: `vibe-ui-designer` (diseño visual, en `companions/vibe-ui-des
 |---|---|
 | `references/funcionalidades.md` | Fases 1–4: catálogo a la carta y criterio "funciona de verdad" |
 | `references/rendimiento.md` | Fase 2 (sección D), Fase 3 y Fase 4: presupuesto de velocidad |
+| `references/backend.md` | Fases 2–4, siempre que haya backend: el servidor decide precios, roles e identidad |
 | `references/owasp.md` | Fase 2 (C1) y Fase 4: solo con login o datos privados |
 | `references/qa.md` | Fase 4: checklist completa con comandos |
 | `references/seo.md` | Fase 5: despliegue e indexación |
@@ -108,9 +109,10 @@ Un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
 **A. Visual:** mapa del sitio **multipágina** (cada entrada del menú es una página real; indica submenús o mega-menú), componentes, tokens (paleta de 3 colores base 60-30-10, tipografía, espaciado), mobile-first. Variante de hero y nivel de movimiento (1 sutil, 2 dinámico con AOS + Motion, 3 cinematográfico con GSAP + Lenis). Landing de máx. 6 secciones; nunca scroll infinito; formularios de más de 5 campos por pasos. Si se venden objetos: hero escaparate y pedir los productos en PNG recortado. Tabla `funcionalidad | dónde aparece | cómo se implementa | prueba de hecho`.
 
-**B. Técnico:** stack (1 línea de justificación cada uno), modelo de datos, rutas/endpoints, árbol de carpetas y **capa de contenido** (de dónde sale cada texto, producto y enlace: `content/`, CMS o base de datos; nada escrito a mano en los componentes).
+**B. Técnico:** stack (1 línea de justificación cada uno), modelo de datos, árbol de carpetas y **capa de contenido** (de dónde sale cada texto, producto y enlace: `content/`, CMS o base de datos; nada escrito a mano en los componentes).
+- **Contrato de API** (si hay backend, ver `references/backend.md`): tabla `ruta | método | rol | el cliente envía | el servidor calcula/decide | respuesta`. **El servidor decide:** precios, totales, descuentos, stock, roles, `userId` y estados de pago nunca vienen del frontend; el cliente solo envía intención y referencias (`productId`, `quantity`, `couponCode`).
 
-> **Por que importa:** Separar contenido y código permite cambiar textos y productos sin tocar componentes.
+> **Por que importa:** Si el precio o el rol vienen del navegador, cualquiera puede comprar a $1 o hacerse admin editando la petición.
 
 **C. Seguridad**
 - **C1. OWASP — solo con login o datos privados:** aplica `references/owasp.md` a esta app.
@@ -153,6 +155,7 @@ Tras aprobar el blueprint, si hay interfaz y `STATE.md` no marca `UI Designer: a
   4. `STATE.md` actualizado.
 - Usa el código de `assets/` (aquí y en `companions/vibe-ui-designer/assets/`) en vez de reescribirlo: tokens, AOS, WhatsApp, tema, tarjeta de cristal, Speculation Rules.
 - Rutas de la tabla C2 → su rate limit en el mismo paso y la prueba del `429` en "Qué probar".
+- **Cada endpoint** sigue `references/backend.md`: esquema estricto que rechaza campos desconocidos, precio y total recalculados desde la base de datos, rol y `userId` desde la sesión, autorización por recurso y respuesta mínima. "Qué probar" incluye al menos una prueba de manipulación (precio, rol o `userId` inyectados).
 - Cada dependencia nueva indica su peso en KB gzip; cada paso respeta el presupuesto D.
 - Cada funcionalidad se construye completa en su propio paso (interfaz + lógica + estados vacíos y de error); su control no aparece antes.
 - Si un paso falla, corrígelo antes de avanzar. La fase termina cuando todas las páginas del mapa existen con contenido real; nada de páginas vacías, "próximamente" ni enlaces a `#`.
@@ -161,7 +164,7 @@ Tras aprobar el blueprint, si hay interfaz y `STATE.md` no marca `UI Designer: a
 
 ## Fase 4 — QA rápido
 
-Aplica `references/qa.md` y marca ✅/❌ con el fix de cada ❌: responsive (360/768/1440), consola limpia, movimiento, funcionalidades, navegación sin enlaces muertos, Lighthouse móvil ≥90 en las 4 categorías, presupuesto D medido, rate limiting (`429` + `Retry-After`) y, con login, 401/403 y cabeceras de seguridad. No pases a Fase 5 con un ❌ de OWASP.
+Aplica `references/qa.md` y marca ✅/❌ con el fix de cada ❌: responsive (360/768/1440), consola limpia, movimiento, funcionalidades, navegación sin enlaces muertos, Lighthouse móvil ≥90 en las 4 categorías, presupuesto D medido, rate limiting (`429` + `Retry-After`), **pruebas de manipulación** de `references/backend.md` (precio, total, descuento, rol y `userId` inyectados; webhook sin firma) y, con login, 401/403 y cabeceras de seguridad. No pases a Fase 5 con un ❌ de OWASP.
 
 > **Por que importa:** Un 403 que devuelve 200 (IDOR) expone datos de otros usuarios aunque el login funcione.
 

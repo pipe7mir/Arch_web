@@ -160,7 +160,7 @@ Formato del snapshot de progreso: [`examples/STATE.example.md`](examples/STATE.e
 ```
 Arch_web/
 ├── SKILL.md                              Skill principal (arch-web): el flujo
-├── references/                           Detalle por fase: funcionalidades, rendimiento, OWASP, QA, SEO
+├── references/                           Detalle por fase: backend, funcionalidades, rendimiento, OWASP, QA, SEO
 ├── assets/                               Código listo: Speculation Rules
 ├── companions/vibe-ui-designer/
 │   ├── SKILL.md                          Skill compañera de diseño: el flujo

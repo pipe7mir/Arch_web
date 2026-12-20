@@ -16,6 +16,7 @@ Checklist (marca ✅/❌ y da el fix de cada ❌):
   for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/<ruta> -d 'x=y'; done  # esperado 429 al superar el límite
   curl -si -X POST https://app/api/<ruta> -d 'x=y' | grep -iE "^HTTP|retry-after"   # 429 + Retry-After
   ```
+- **Manipulación (si hay backend):** ejecuta las pruebas de `references/backend.md` → sección 4. Precio, total, descuento, rol o `userId` inyectados deben dar `400`/`403` o ser ignorados; un webhook sin firma no marca nada como pagado.
 - **Solo si hay login:**
   ```bash
   curl -i https://app/api/privado                          # esperado 401
