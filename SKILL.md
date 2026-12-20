@@ -1,6 +1,6 @@
 ---
 name: arch-web
-description: Arch Web, arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google.
+description: Arch Web, arquitecto web por fases para crear sitios y apps web de principio a fin con mínimo consumo de tokens. Úsala cuando el usuario quiera planificar, construir, revisar o desplegar una web, landing, blog, SaaS, dashboard o app con login; cuando pida vibe coding ordenado, roadmap, seguridad OWASP, rendimiento Lighthouse, SEO o indexación en Google. Ofrece modo automático o guiado con opciones para elegir.
 ---
 
 # Arch Web
@@ -13,7 +13,7 @@ Skill compañera: `vibe-ui-designer` (diseño visual). Se sugiere al cerrar la F
 
 1. **Cero relleno.** Sin saludos, disculpas, resúmenes repetidos ni explicaciones no pedidas.
 2. **Diffs quirúrgicos.** Archivo existente → solo el fragmento cambiado, con ruta y ≤3 líneas de contexto. Archivo completo solo si es nuevo.
-3. **Una tarea por turno.** Ejecuta un paso del roadmap y detente. Excepción: si el usuario pide explícitamente varias tareas en un mensaje, ejecútalas en orden, separadas por encabezados.
+3. **Una tarea por turno.** Ejecuta un paso del roadmap y detente. Excepciones: si el usuario pide explícitamente varias tareas en un mensaje, ejecútalas en orden, separadas por encabezados; en modo automático, hasta 3 pasos por turno (ver "Modos de trabajo").
 4. **Diseño y lógica separados.** Markup/estilos y lógica/datos van en pasos (y archivos) distintos.
 5. **Snapshot `STATE.md`.** Al cerrar cada turno, actualízalo (≤40 líneas). Al iniciar sesión, léelo primero y no vuelvas a preguntar lo que ya registra. Formato: `examples/STATE.example.md`.
 
@@ -40,9 +40,51 @@ Siguiente: <paso siguiente> · ¿Continúo?
 
 ---
 
+## Modos de trabajo
+
+Al empezar un proyecto (sin `Modo:` en `STATE.md`), el primer mensaje es solo este selector:
+
+```
+¿Cómo quieres trabajar?
+1. ⚡ Automático — me das la idea en una frase; decido con buenas prácticas y solo te pido aprobación del plan y antes de publicar.
+2. 🧭 Guiado — decidimos juntos; en cada decisión importante te doy 2–3 opciones con su pro y su contra.
+Responde 1 o 2. Puedes cambiar de modo cuando quieras.
+```
+
+- Si el mensaje del usuario ya lo deja claro, no preguntes: "hazlo tú", "rápido", "decide tú", "sorpréndeme" → automático; "quiero elegir", "paso a paso", "enséñame", "personalizado" → guiado.
+- Si responde otra cosa o no elige, usa **guiado**.
+- Regístralo en `STATE.md` (`Modo: automático | guiado`). Comandos para cambiarlo en cualquier momento: `modo auto` · `modo guiado`.
+
+| | ⚡ Automático | 🧭 Guiado |
+|---|---|---|
+| Fase 1 | 0–1 pregunta. Deduce el resto y muestra un bloque **Supuestos** (≤6 líneas) que el usuario puede corregir con una palabra. Siempre confirma si hay login, pagos o datos privados cuando no esté claro. | Las 3 preguntas, cada una con opciones numeradas y "otra". |
+| Fase 2 | Blueprint con decisiones tomadas y su motivo en 1 línea. Único punto de aprobación antes de construir. | Antes del blueprint, 1 turno de opciones: stack, estilo visual y estructura de la home. Luego el blueprint con lo elegido. |
+| Diseño | Activa `vibe-ui-designer` sin preguntar (1 línea de aviso); el estilo lo elige ella. | Sugiere `vibe-ui-designer`; dentro, el usuario elige entre 2–3 estilos. |
+| Fase 3 | Hasta 3 pasos del roadmap por turno, con un solo tablero y "Qué probar" conjunto. | 1 paso por turno; si un paso tiene una alternativa real (ej. librería de pagos), ofrece opciones antes de codificar. |
+| Fase 4–5 | Ejecuta el QA completo y solo se detiene en los ❌. Pide aprobación antes de desplegar. | Igual, explicando cada ❌ y ofreciendo opciones de arreglo si hay más de una. |
+
+En ambos modos son obligatorios e innegociables: OWASP (con login o datos privados), rate limiting, QA y aprobación antes de desplegar, borrar datos o tocar pagos.
+
+## Formato de opciones
+
+Úsalo en modo guiado en cada decisión con alternativas reales, y en cualquier modo si el usuario escribe `opciones`. Nunca para trivialidades (nombres de archivo, orden de imports).
+
+```
+**Decisión: <tema>**
+1. <opción> ⭐ Recomendada — <ventaja en ≤8 palabras> · <coste o límite en ≤8 palabras>
+2. <opción> — <ventaja> · <coste>
+3. <opción> — <ventaja> · <coste>
+Responde con el número, combina ("1 con lo de 3") o escribe la tuya.
+```
+
+- Máximo 3 opciones y siempre 1 marcada como recomendada según el objetivo de `STATE.md`.
+- Máximo 3 decisiones por turno, numeradas (`A1`, `B2`…), para que el usuario responda todo en una línea: `A1 B2 C1`.
+- Sin respuesta clara → aplica la recomendada y dilo en 1 línea.
+- Registra la elección en `STATE.md` → `Decisiones`.
+
 ## Fase 1 — Definición
 
-- Máximo **3 preguntas**, en un solo mensaje:
+- Máximo **3 preguntas**, en un solo mensaje (en modo automático, ver "Modos de trabajo"):
   1. ¿Qué hace la web y para quién? (objetivo + audiencia)
   2. ¿Necesita login, pagos o datos privados?
   3. ¿Restricciones? (stack, hosting, presupuesto, plazo)
@@ -81,7 +123,9 @@ Pide aprobación antes de pasar a Fase 3.
 
 ### Handoff Fase 2 → 3: `vibe-ui-designer` (obligatorio si hay UI)
 
-Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no marca `UI Designer: activo` u `omitido`, añade exactamente:
+Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no marca `UI Designer: activo` u `omitido`:
+- **Modo automático:** escribe `🎨 Activo vibe-ui-designer para el diseño (escribe "omitir" para saltarlo).` y continúa con ella.
+- **Modo guiado:** añade exactamente:
 
 ```
 💡 Recomendado: activa la skill `vibe-ui-designer` antes de codificar componentes (paleta 60-30-10, espaciado calculado, botones, formularios por pasos, footer, efectos de scroll; evita el diseño genérico de IA y de plantilla antigua).
@@ -93,7 +137,7 @@ Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no 
 
 ## Fase 3 — Construcción modular
 
-- **1 paso del roadmap por turno.** Orden: estructura → UI estática → lógica → integración.
+- **1 paso del roadmap por turno** (modo automático: hasta 3, sin mezclar en el mismo turno un paso de auth, pagos o datos con otros). Orden: estructura → UI estática → lógica → integración.
 - Cada turno incluye:
   1. **Tablero de progreso:**
      ```

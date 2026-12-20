@@ -1,6 +1,6 @@
 # STATE — Estudio Prana (reservas de yoga)
 
-**Actualizado:** 2026-12-18 · **Fase:** 3 Construcción · **Paso:** 4/9
+**Actualizado:** 2026-12-18 · **Fase:** 3 Construcción · **Paso:** 4/9 · **Modo:** guiado
 
 ## Definición
 - Objetivo: reservas de clases + área de alumnos.

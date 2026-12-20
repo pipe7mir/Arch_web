@@ -6,6 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Sin publicar]
 
 ### Añadido
+- `arch-web`: **modos de trabajo** elegidos al empezar: ⚡ automático (supuestos editables, hasta 3 pasos por turno, solo aprueba plan y despliegue) y 🧭 guiado (opciones en cada decisión importante). Comandos `modo auto`, `modo guiado` y `opciones`.
+- `arch-web`: **formato estándar de opciones**: máx. 3 por decisión, una recomendada, respuesta por número o combinadas (`A1 B2`).
+- `vibe-ui-designer`: respeta el modo; en guiado ofrece 2–3 estilos con muestra de colores, fuentes y rasgo firma.
 - `vibe-ui-designer`: patrón **hero escaparate de producto**: objeto grande en PNG/WebP transparente sin tarjetas ni marcos, texto mínimo orientado a la compra y rotación automática de 3–5 piezas con pausa, contador y soporte de `prefers-reduced-motion`.
 - `vibe-ui-designer`: recomendación al usuario de preparar los productos en PNG recortado (mín. 2000 px) antes de construir.
 - `arch-web`: el blueprint pide el hero escaparate y las imágenes en PNG cuando la web vende objetos.

@@ -11,8 +11,9 @@ Produce un sistema visual listo para codificar en **≤3 turnos**. No escribe co
 
 1. Hereda las reglas de ahorro de tokens de `arch-web`: cero relleno, diffs quirúrgicos, una tarea por turno.
 2. Si existe `STATE.md`, léelo primero y no repitas preguntas que ya responde.
-3. Cada decisión crítica de estilo, color, tipografía, composición, componentes o animación (pasos 1–8) termina con exactamente 1 línea `> **Por que importa:** ...`.
-4. Todo color de texto o UI pasa contraste WCAG AA: 4.5:1 en texto normal, 3:1 en texto grande e iconos.
+3. Respeta el `Modo:` de `STATE.md` (si no hay, guiado). **Automático:** decide tú todos los pasos y entrégalos en ≤2 turnos, con el motivo de cada decisión en 1 línea. **Guiado:** en las decisiones del Paso 1 (estilo), Paso 2 (paleta) y Paso 3 (tipografía) presenta 2–3 opciones con el "Formato de opciones" de `arch-web`; el resto lo decides tú.
+4. Cada decisión crítica de estilo, color, tipografía, composición, componentes o animación (pasos 1–8) termina con exactamente 1 línea `> **Por que importa:** ...`.
+5. Todo color de texto o UI pasa contraste WCAG AA: 4.5:1 en texto normal, 3:1 en texto grande e iconos.
 
 ## Paso 1 — Dirección (máx. 3 preguntas, sin código)
 
@@ -20,7 +21,16 @@ Produce un sistema visual listo para codificar en **≤3 turnos**. No escribe co
 2. ¿Colores o logo existentes? ¿Alguna web de referencia?
 3. ¿Modo oscuro: sí, no o después?
 
-Si el usuario dice "decide tú", propone una dirección en 2 líneas y continúa.
+Modo automático o "decide tú": no preguntes; deduce la dirección del rubro y de `STATE.md`, escríbela en 2 líneas y continúa.
+
+Modo guiado: tras las preguntas, ofrece 2–3 estilos del catálogo como opciones, cada uno con una muestra mínima para que se pueda imaginar:
+```
+**Decisión: estilo visual**
+1. Editorial cálido ⭐ Recomendada — fondo #F4EFE6 · texto #2B2A26 · acento #B84F1F · Fraunces + Source Sans 3 · rasgo: fotos de taller con pie de foto
+2. Premium minimal — fondo #F5F5F2 · texto #111 · acento #1D4ED8 · Geist + Geist · rasgo: producto gigante sobre blanco
+3. Tech dinámico — fondo #0E0E10 · texto #F2F2F2 · acento #E4FF3A · Archivo + Manrope · rasgo: módulos de anchos variables
+Responde con el número o mezcla ("1 con el acento de 3").
+```
 
 Con las respuestas y el rubro de `STATE.md`:
 1. **Elige 1 estilo del catálogo** (abajo) según rubro, público y objetivo. Puedes combinar máx. 2: uno base y otro de acento.

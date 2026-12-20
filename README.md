@@ -26,12 +26,32 @@ Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visu
 
 1. **Instálala** (ver abajo) y abre una conversación nueva.
 2. **Pide tu web con normalidad**, por ejemplo: *"Quiero una web para mi taller con área de clientes"*. La skill se activa sola.
-3. **Responde las 3 preguntas** de la Fase 1. Aún no habrá código.
-4. **Revisa y aprueba el Blueprint** (Fase 2): páginas, stack, seguridad, rate limiting y roadmap.
-5. **Activa `vibe-ui-designer`** cuando te lo sugiera (o di "omitir").
-6. **Avanza paso a paso** en la Fase 3 diciendo `continúa`. Prueba lo que te indique cada paso.
-7. **Pasa el QA** (Fase 4) y **despliega** (Fase 5) con la documentación SEO.
-8. **Guarda `STATE.md`** en tu proyecto: si abres otra sesión, el asistente retoma desde ahí.
+3. **Elige el modo**: `1` Automático o `2` Guiado (ver abajo).
+4. **Responde las preguntas** de la Fase 1 (en automático, solo corrige los supuestos). Aún no habrá código.
+5. **Revisa y aprueba el Blueprint** (Fase 2): páginas, stack, seguridad, rate limiting y roadmap.
+6. **Activa `vibe-ui-designer`** cuando te lo sugiera (o di "omitir").
+7. **Avanza paso a paso** en la Fase 3 diciendo `continúa`. Prueba lo que te indique cada paso.
+8. **Pasa el QA** (Fase 4) y **despliega** (Fase 5) con la documentación SEO.
+9. **Guarda `STATE.md`** en tu proyecto: si abres otra sesión, el asistente retoma desde ahí.
+
+### Dos modos de trabajo
+
+| | ⚡ Automático | 🧭 Guiado |
+|---|---|---|
+| Para quién | Quieres resultados rápidos y confías en buenas prácticas | Quieres decidir y entender cada elección |
+| Qué decides tú | Solo aprobar el plan y el despliegue | Stack, estilo visual, paleta, tipografía y estructura, entre 2–3 opciones |
+| Ritmo | Hasta 3 pasos por turno; diseño automático | 1 paso por turno |
+
+Se activa solo si escribes *"decide tú"* o *"rápido"* (automático) o *"paso a paso"* (guiado). Cambia cuando quieras con `modo auto` o `modo guiado`. La seguridad (OWASP, rate limiting, QA) es igual en ambos.
+
+Las opciones llegan así; respondes con el número (`2`), combinando (`1 con lo de 3`) o con varias a la vez (`A1 B2`):
+
+```
+**Decisión: estilo visual**
+1. Editorial cálido ⭐ Recomendada — cercano y artesanal · menos tech
+2. Premium minimal — producto protagonista · exige buenas fotos
+3. Tech dinámico — energía y contraste · menos cálido
+```
 
 ### Las 5 fases
 
@@ -46,7 +66,7 @@ Incluye una **skill compañera, `vibe-ui-designer`**, que define el sistema visu
 
 ### Comandos útiles
 
-`continúa` · `estado` (muestra STATE.md) · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
+`continúa` · `estado` (muestra STATE.md) · `modo auto` · `modo guiado` · `opciones` (pide alternativas para la decisión actual) · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
 
 ---
 
