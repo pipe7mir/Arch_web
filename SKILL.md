@@ -98,9 +98,9 @@ Responde con el número, combina ("1 con lo de 3") o escribe la tuya.
 
 Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
-**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos. Si se venden objetos: hero escaparate (producto grande en PNG transparente, sin cajas, rotación de 3–5 piezas) y pedir al usuario las imágenes en PNG recortado.
+**A. Visual:** mapa del sitio **multipágina** (cada entrada del menú es una página real con ruta; indica qué entradas tienen submenú o mega-menú), componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Variante de hero y plan de movimiento (entrada del hero, efectos de scroll de entrada y salida, cortina o transición entre páginas). Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos. Si se venden objetos: hero escaparate (producto grande en PNG transparente, sin cajas, rotación de 3–5 piezas) y pedir al usuario las imágenes en PNG recortado.
 
-**B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas.
+**B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas. **Capa de contenido:** de dónde sale cada texto, producto y enlace del menú (`content/*.json`/`.md`, CMS o base de datos); nada de textos de negocio escritos a mano en los componentes.
 
 **C. Seguridad**
 - **C1. OWASP — solo si hay login o datos privados:** checklist OWASP Top 10 (ver sección OWASP) aplicada a esta app.
@@ -115,7 +115,7 @@ Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, 
 - HTML semántico, contraste AA, `label` en inputs, `alt` en imágenes.
 - Usa lo que trae el framework en vez de reinventarlo: Next.js → `next/image`, `next/font`, Server Components por defecto; Astro → `<Image>`, islas; Nuxt → `@nuxt/image`, `@nuxt/fonts`.
 
-**E. Roadmap atómico:** tareas numeradas; cada una cabe en un turno y tiene criterio de "hecho". Las tareas de diseño y lógica van separadas.
+**E. Roadmap atómico:** tareas numeradas; cada una cabe en un turno y tiene criterio de "hecho". Las tareas de diseño y lógica van separadas. **Construcción completa:** el roadmap cubre todas las páginas del mapa, header con su menú, footer, 404 y páginas legales; no se entrega solo la home.
 
 Pide aprobación antes de pasar a Fase 3.
 
@@ -149,6 +149,7 @@ Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no 
   4. `STATE.md` actualizado.
 - Si el paso crea una ruta de la tabla C2, aplica su rate limit en ese mismo paso e incluye la prueba del `429` en "Qué probar".
 - Si un paso falla, corrígelo antes de avanzar. No acumules deuda.
+- La Fase 3 termina solo cuando todas las páginas del mapa existen con contenido real desde la capa de contenido. Nada de páginas vacías, "próximamente" ni enlaces a `#`.
 
 > **Por que importa:** Probar cada paso aísla los errores al último cambio, no a todo el proyecto.
 
@@ -158,6 +159,8 @@ Checklist (marca ✅/❌ y da el fix de cada ❌):
 
 - **Responsive:** 360, 768 y 1280 px; sin scroll horizontal; objetivos táctiles ≥44 px.
 - **Consola:** 0 errores, 0 warnings, 0 peticiones 4xx/5xx inesperadas.
+- **Movimiento:** sin saltos de layout (CLS <0,1) ni tirones al hacer scroll en móvil; con "reducir movimiento" activado en el sistema, todo se ve sin animaciones; sin JS, ningún contenido queda oculto.
+- **Navegación:** cada enlace del menú, submenús y footer abre una página existente (ninguno a `#` ni a 404); el mega-menú se abre y cierra con ratón, teclado (`Tab`, `Enter`, `Esc`) y en móvil.
 - **Lighthouse (móvil):** ≥90 en Performance, Accessibility, Best Practices y SEO. Si alguno <90: top 3 fixes por impacto.
 - **Rate limiting — cada ruta de la tabla C2:** al superar el límite responde `429 Too Many Requests` con cabecera `Retry-After` y un mensaje claro para el usuario ("Demasiados intentos, prueba en 1 minuto"), sin stack traces, nombres de librerías ni claves internas.
   ```bash

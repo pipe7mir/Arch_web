@@ -9,11 +9,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `arch-web`: **modos de trabajo** elegidos al empezar: ⚡ automático (supuestos editables, hasta 3 pasos por turno, solo aprueba plan y despliegue) y 🧭 guiado (opciones en cada decisión importante). Comandos `modo auto`, `modo guiado` y `opciones`.
 - `arch-web`: **formato estándar de opciones**: máx. 3 por decisión, una recomendada, respuesta por número o combinadas (`A1 B2`).
 - `vibe-ui-designer`: respeta el modo; en guiado ofrece 2–3 estilos con muestra de colores, fuentes y rasgo firma.
+- `vibe-ui-designer`: **hero efectivo** con estructura fija (titular ≤8 palabras, subtítulo ≤15, pareja de CTA, visual) y 4 variantes por objetivo: escaparate, titular gigante, demo viva e inmersivo.
+- `vibe-ui-designer`: **sistema de movimiento nativo**: secuencia de entrada del hero, efectos de scroll de entrada y salida reversibles, cortinas entre páginas (View Transitions), de imagen, de sección y de footer, y microinteracciones con `@starting-style`. Nuevos tokens de movimiento.
+- `arch-web`: el blueprint incluye variante de hero y plan de movimiento; el QA revisa CLS, "reducir movimiento" y que nada quede oculto sin JS.
+- `vibe-ui-designer`: **navegación de producto**: header fijo con mega-menú a todo el ancho (enlaces grandes + secundarios + producto destacado), desplegables simples, menú móvil con subpaneles y barra de aviso opcional, todo desde `content/navigation.json`.
+- `vibe-ui-designer`: **contenido dinámico**: textos, productos y menú desde datos (JSON, Markdown, CMS o base de datos), filtros con estado en la URL, tabs y View Transitions.
+- `arch-web`: el blueprint exige mapa del sitio multipágina, capa de contenido y un roadmap de **construcción completa** (todas las páginas, header, footer, 404 y legales); el QA comprueba que ningún enlace lleve a `#` o a 404.
 - `vibe-ui-designer`: patrón **hero escaparate de producto**: objeto grande en PNG/WebP transparente sin tarjetas ni marcos, texto mínimo orientado a la compra y rotación automática de 3–5 piezas con pausa, contador y soporte de `prefers-reduced-motion`.
 - `vibe-ui-designer`: recomendación al usuario de preparar los productos en PNG recortado (mín. 2000 px) antes de construir.
 - `arch-web`: el blueprint pide el hero escaparate y las imágenes en PNG cuando la web vende objetos.
 
 ### Cambiado
+- Botones de acción en **píldora**; el secundario es siempre un botón real (contorno o tonal), y el enlace con flecha queda prohibido en hero, header y bandas de CTA.
+- El menú deja de saltar a anclas de una sola página: cada entrada es una página real.
 - Sin imagen, el hero pasa a ser tipográfico: prohibidos los recuadros vacíos y los avisos "sube tu imagen" en la web pública.
 - El checklist distingue el slider de banners antiguo (prohibido) del escaparate de producto (permitido).
 

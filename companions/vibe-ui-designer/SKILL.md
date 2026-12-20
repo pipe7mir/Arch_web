@@ -99,7 +99,11 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
   - Landing de máx. 6 secciones; el resto del contenido va a páginas propias.
   - Colecciones (productos, galería, testimonios, servicios) en patrones horizontales: carrusel con `scroll-snap`, tabs o segmentos. Catálogos con paginación o "Cargar más", nunca scroll infinito.
   - Detalles secundarios (FAQ, condiciones) en acordeones `<details>`.
-- **Header:** compacto (`64–72px`), fijo, y se reduce o gana fondo al hacer scroll; máx. 5 enlaces + 1 CTA.
+- **Web multipágina, no un HTML interminable:** cada entrada del menú es una página real con su ruta (`/piezas`, `/taller`). Prohibido que el menú solo salte a anclas `#seccion` de la misma página, salvo que el usuario pida una one-page. Header y mega-menú: ver Paso 5.
+- **Dinámico, sin textos quemados:**
+  - Todo el contenido (menú, productos, textos de secciones, footer) sale de datos: `content/*.json`/`.md`, CMS o base de datos. Los componentes reciben props; ningún texto de negocio escrito a mano dentro del JSX/HTML.
+  - Menos texto y más interacción: tabs o controles segmentados que cambian el contenido en el sitio, filtros de catálogo instantáneos con estado en la URL (`?categoria=ceramica`), vista rápida de producto, carruseles con `scroll-snap`.
+  - Transiciones entre páginas con View Transitions API (fallback sin animación) y skeletons mientras carga, nunca pantallas en blanco.
 - **Principios de producto premium** (aplican a todos los estilos):
   - **Una idea por pantalla:** titular de ≤8 palabras, subtítulo de ≤20 y 1 acción. Si hace falta más texto, es otra sección.
   - **Lo que se vende es el protagonista:** imagen grande y de calidad sobre fondo limpio, con dirección de arte (`<picture>` con recortes distintos para móvil y escritorio). Nada de fotos de stock genéricas.
@@ -108,12 +112,31 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
   - **Resumen tipo bento:** una grilla de módulos de distintos tamaños está permitida solo para resumir características, una por página y como su único nivel de elevación.
   - **Precisión:** todo alineado a la grilla, márgenes ópticos en titulares grandes, iconos del mismo trazo y cifras con `font-variant-numeric: tabular-nums` en tablas y precios.
 
+### Hero efectivo (todas las webs)
+
+Objetivo: en 5 segundos el visitante sabe qué es, para quién y qué hacer.
+- **Estructura:** chip opcional (novedad o prueba social) → titular de ≤8 palabras con un beneficio (nunca "Bienvenido a…") → subtítulo de ≤15 palabras → pareja de CTA en píldora → visual protagonista. Opcional bajo los botones: 1 línea de prueba social (`★ 4,9 · 1.200 pedidos`).
+- **Elige 1 variante según el objetivo** y regístrala en `STATE.md`:
+
+| Variante | Para | Visual |
+|---|---|---|
+| **Escaparate** | Vender objetos | Producto recortado y grande que rota (ver abajo) |
+| **Titular gigante** | Servicios, marca personal, agencias | La tipografía es la imagen; visual secundario o abstracto |
+| **Demo viva** | Apps, SaaS, herramientas | Vídeo corto en bucle sin sonido o interfaz animada |
+| **Inmersivo** | Turismo, gastronomía, eventos, inmobiliaria | Foto o vídeo a sangre con velo para contraste AA y texto encima |
+
+- En `360px` el titular y el CTA primario se ven sin hacer scroll.
+- Todos los textos del hero salen de la capa de contenido.
+- **Entra** con la secuencia de carga del Paso 7 y **sale** al hacer scroll (el contenido sube y se atenúa mientras el visual se reduce levemente y la sección siguiente lo cubre).
+
+> **Por que importa:** Un hero con una sola promesa, una acción clara y un visual protagonista convierte más que uno con mucho texto.
+
 ### Hero escaparate de producto (obligatorio si la web vende objetos)
 
 El hero es una vitrina, no un bloque de texto con una caja al lado.
 - **Producto libre, sin contenedor:** PNG/WebP transparente directamente sobre el fondo de la sección. Prohibido meterlo en tarjeta, marco, cápsula, borde, radio o panel con otro fondo. Solo se permite una sombra de suelo suave bajo el objeto.
 - **Escala de vitrina:** el producto ocupa 55–70 % del alto del hero en escritorio y ≥45 % en móvil; puede romper la grilla y solapar el titular (titular detrás, producto delante).
-- **Texto mínimo y orientado a vender:** nombre de la pieza (≤5 palabras), 1 línea de valor o precio, 1 CTA primario de compra ("Comprar", "Ver pieza") + 1 enlace secundario. Nada más en pantalla.
+- **Texto mínimo y orientado a vender:** nombre de la pieza (≤5 palabras), 1 línea de valor o precio, 1 CTA primario de compra ("Comprar", "Ver pieza") + 1 secundario en píldora. Nada más en pantalla.
 - **Rotación de productos, una pieza por pantalla:**
   - 3–5 productos que pasan solos cada 5–6 s con fundido + leve desplazamiento o escala del objeto; nombre, precio y CTA cambian con él.
   - Fondo plano del color de marca; opcionalmente un tinte suave propio de cada pieza que transiciona con ella.
@@ -130,14 +153,31 @@ El hero es una vitrina, no un bloque de texto con una caja al lado.
 ## Paso 5 — Componentes clave: botones, formularios y footer
 
 **Botones (3 niveles, misma familia):**
-- **Primario:** relleno de acento, texto claro, 1 por vista.
-- **Secundario:** mismo alto, radio y padding que el primario, pero borde `1.5px` en color de texto (`--color-text` al 25–35 %) o fondo neutro tintado (`--color-bg-alt`); texto en color de texto, nunca en acento.
-- **Terciario:** enlace de texto con subrayado fino o flecha `→` que se desplaza `2–4px` en hover.
-- Medidas: alto `44–48px`, padding horizontal `1.25–1.5em`, peso 600, sin sombras ni degradados; radio según el estilo elegido (recto, medio o píldora), igual en los 3 niveles.
+- **Forma:** los botones de acción son **píldoras** (`border-radius: 999px`) en todos los estilos; solo Corporativo sobrio puede usar radio `8px`. Tarjetas e inputs siguen el radio del estilo.
+- **Primario:** píldora rellena de acento (o del color de texto en estilos monocromos), texto de alto contraste, 1 por vista.
+- **Secundario: siempre un botón de verdad**, nunca un enlace subrayado. Mismo alto, forma y padding que el primario, en una de dos variantes:
+  - *Contorno:* fondo transparente, borde `1.5px` y texto en el color del acento (o del texto).
+  - *Tonal:* fondo neutro tintado suave (`--color-bg-alt` o acento al 10–14 %), sin borde, texto en color de texto.
+- **Terciario:** enlace de texto con flecha `→` que se desplaza `2–4px` en hover. Solo dentro de contenido (tarjetas, listas, párrafos); **prohibido en hero, header y bandas de CTA**.
+- **Parejas de CTA** (hero, header, cierre): siempre primario + secundario, ambos píldora, mismo alto, separados `12–16px`. Puede ir un icono lineal pequeño dentro (`↓` descargar, `↗` externo).
+- Medidas: alto `44–48px` (`40px` en el header), padding horizontal `1.25–1.75em`, peso 500–600, sin sombras ni degradados.
 - Estados definidos para los 3 niveles: `hover`, `:focus-visible` (anillo `2px` con `offset 2px`), `active` (`scale(.98)`), `disabled` y `loading` (spinner sin cambiar el ancho).
-- Prohibido: dos botones rellenos lado a lado, secundario de bajo contraste, botones de distintos altos en la misma fila.
+- Prohibido: dos botones rellenos del mismo color lado a lado, secundario como texto subrayado, secundario de bajo contraste, botones de distintos altos o formas en la misma fila.
 
 > **Por que importa:** Una jerarquía de botones clara le dice al usuario qué hacer primero sin que las acciones compitan entre sí.
+
+**Navegación: header y mega-menú** (patrón de las webs de producto grandes):
+- **Header:** `56–64px`, fijo; logo a la izquierda, 4–6 entradas, y a la derecha búsqueda (icono) + secundario y primario en píldora `40px`. Al bajar se oculta, al subir reaparece con fondo translúcido (`backdrop-filter: blur(16px)`). La página activa se marca.
+- **Mega-menú** para entradas con subpáginas: al pasar el ratón (con 150 ms de intención) o con clic/Enter se despliega un panel a todo el ancho bajo el header, del mismo color que él, y el resto de la página se atenúa.
+  - Columna 1 "Explorar": ≤8 enlaces grandes (`1.5–2rem`, peso 600). Columna 2: ≤8 enlaces pequeños secundarios con una etiqueta gris arriba. Columna 3 opcional: 1 producto destacado (PNG) con botón.
+  - Animación: el panel abre con `opacity` + `translateY(-8px)` en 200–250 ms y los enlaces entran escalonados 20 ms. Cierra con `Esc`, al salir el ratón (300 ms de margen) o al perder el foco.
+  - Accesible: `button` con `aria-expanded`/`aria-controls`, navegable con Tab y flechas.
+- **Desplegable simple** para entradas con ≤5 hijos: panel compacto con icono lineal + título + 1 línea de descripción por opción.
+- **Móvil:** botón de menú → panel a pantalla completa con tipografía grande; las entradas con hijos se abren deslizando a un subpanel con "‹ Atrás" (no acordeones apilados).
+- **Barra de aviso** opcional sobre el header: 1 línea con chip "Nuevo" + enlace, cerrable y recordada.
+- Toda la navegación sale de un único archivo de datos (`content/navigation.json`) que también alimenta el footer y el `sitemap.xml`.
+
+> **Por que importa:** Un menú con páginas reales y submenús claros deja explorar sin hacer scroll, y Google indexa cada página por separado.
 
 **Formularios y entrada de datos:**
 - Más de 5 campos → **formulario por pasos horizontal**: grupos de 2–4 campos por paso, transición `translateX` entre pasos, indicador "Paso 2 de 3" con barra de progreso y botón "Atrás" secundario.
@@ -175,37 +215,67 @@ Entrega `styles/tokens.css` completo:
   --space-4: 2rem;  --space-6: 3rem;  --space-8: 4rem;  --space-12: 6rem;  --space-16: 8rem;
   --section-pad: clamp(4rem, 8vw, 7rem);  --container: 1240px;  --gutter: clamp(1rem, 4vw, 2.5rem);
   /* botones (3 niveles, mismas medidas) */
-  --btn-h: 48px;  --btn-pad-x: 1.375em;  --btn-radius: var(--radius-sm);
-  --btn-secondary-border: 1.5px solid rgb(28 43 54 / .3);  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text);
+  --btn-h: 48px;  --btn-h-sm: 40px;  --btn-pad-x: 1.5em;  --btn-radius: 999px;
+  --btn-secondary-border: 1.5px solid var(--color-accent);  --btn-tonal-bg: var(--color-bg-alt);  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text);
   /* forma (1 solo nivel de elevación por pantalla) */
   --border-hair: 1px solid var(--color-line);  --radius-sm: 6px;  --radius-md: 10px;
   --shadow-1: 0 1px 2px rgb(28 43 54 / .06), 0 4px 12px rgb(28 43 54 / .06);
   /* movimiento */
-  --dur-fast: 150ms;  --dur-base: 250ms;  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --dur-fast: 150ms;  --dur-base: 250ms;  --dur-reveal: 600ms;  --dur-curtain: 350ms;  --stagger: 80ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);  --ease-emphasized: cubic-bezier(.16,1,.3,1);  --ease-curtain: cubic-bezier(.65,0,.35,1);
 }
 ```
 
 > **Por que importa:** Con tokens, cambiar la marca es editar un archivo y no cientos de componentes.
 
-## Paso 7 — Animaciones y efectos de scroll
+## Paso 7 — Sistema de movimiento: entradas, salidas, cortinas y scroll
 
-- Solo `transform` y `opacity` (no animar `width`, `top`, `box-shadow`).
-- Duraciones 150–300 ms; entrada `ease-out`, salida más corta.
-- Microinteracciones: hover/focus de botones, aparición de tarjetas al hacer scroll, feedback de envío.
-- **Efectos de scroll (sutiles y con propósito):**
-  - Aparición por sección, no por cada elemento: `opacity 0→1` + `translateY(12–16px)`, una sola vez; escalonado ≤60 ms en máx. 4 elementos.
-  - Preferir CSS nativo `animation-timeline: view()` con fallback `IntersectionObserver`.
-  - Header que se compacta y gana fondo al bajar; barra de progreso de lectura solo en artículos largos.
-  - Imágenes: escala `1.04→1` o parallax ≤10 % solo en el hero o en una imagen protagonista.
-  - Carruseles horizontales con `scroll-snap` y desplazamiento suave, controlables con flechas y teclado.
-  - Escaparate del hero: transición de 500–700 ms entre piezas (`opacity` + `translateX/Y` o `scale 0.96→1`), la saliente se va antes de que entre la nueva; nunca cortes bruscos ni efectos 3D.
-- Prohibido: scroll-jacking (secuestrar la rueda), animar todo, rebotes, contenido que tarda más de 400 ms en aparecer.
-- Obligatorio:
+**Nativo primero:** CSS scroll-driven animations (`animation-timeline: view()`/`scroll()`), View Transitions API y `@starting-style`. JavaScript solo como fallback (`IntersectionObserver`) o para lo que CSS no puede (contadores, escaparate); si hace falta librería, una ligera (Motion) y nunca para lo que ya hace el navegador.
+- Anima solo `transform`, `opacity` y `clip-path` (este último solo en cortinas y revelados).
+- Mejora progresiva: sin JS o sin soporte, todo el contenido se ve en su sitio. Ningún elemento queda oculto esperando una animación.
+- El elemento LCP (imagen o titular del hero) nunca empieza en `opacity: 0`: se anima con `transform` o `clip-path`.
+
+**1. Carga: secuencia de entrada del hero** (≤900 ms en total)
+- `0 ms`: el titular se revela por líneas con máscara (cada línea sube desde `translateY(100%)` dentro de un contenedor con `overflow: clip`), 600 ms, escalonado 80 ms.
+- `200 ms`: subtítulo con `opacity` + `translateY(12px)`.
+- `350 ms`: pareja de CTA y chip.
+- `0–700 ms` en paralelo: el visual entra con `scale(1.06)→1` (foto) o `translateY(24px)→0` (producto).
+
+**2. Scroll: entrada y salida, en ambos sentidos**
+- Ligadas a la posición (scroll-driven), así que al volver a subir se revierten solas.
+- **Entrada** (`animation-range: entry 10% cover 30%`): bloques con `opacity 0→1` + `translateY(24px)→0`; titulares de sección por líneas con máscara; imágenes con cortina (`clip-path: inset(100% 0 0 0)→inset(0)`) + `scale(1.1)→1`.
+- **Salida** (`animation-range: exit 0% exit 100%`): solo hero, imágenes y titulares protagonistas suben `16–40px` y bajan a `opacity .3` o `scale(.96)`. El texto de lectura nunca se desvanece.
+- Extras con propósito: cifras que cuentan al entrar (≤1,2 s), parallax ≤10 % en capas de imagen.
+- **Sección fijada** opcional (máx. 1 por página, ≤200svh): un visual queda `sticky` y cambia (color, ángulo, pieza) mientras el texto pasa con el scroll normal. En móvil, secuencia normal sin fijar.
   ```css
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    .reveal-out { animation: fade-out linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+  @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes fade-out { to { opacity: .3; transform: translateY(-24px) scale(.98); } }
   ```
 
-> **Por que importa:** Animar solo `transform` y `opacity` mantiene 60 fps en móvil, ahorra batería y respeta `prefers-reduced-motion`.
+**3. Cortinas**
+- **Entre páginas** (View Transitions; en multipágina `@view-transition { navigation: auto; }`): un panel del color de marca cubre de abajo arriba (300–400 ms, `--ease-curtain`), cambia la página y se retira hacia arriba (300–400 ms). Total ≤800 ms. Variante sobria: fundido cruzado + elemento compartido (la foto del producto viaja de la tarjeta a la ficha con `view-transition-name`). Solo al cambiar de página; nunca en anclas, pestañas ni filtros.
+- **De imagen:** revelado con `clip-path` al entrar en vista (ver punto 2).
+- **De sección:** la sección siguiente sube y tapa a la anterior, que queda `sticky` debajo. Máx. 2 por página.
+- **Footer cortina** (opcional, si el footer ocupa ≤60svh): el footer está fijo detrás y se descubre al llegar al final.
+
+**4. Microinteracciones (entrada y salida)**
+- Botones: hover 150–200 ms, `active: scale(.98)`, foco visible.
+- Menús, desplegables, diálogos y toasts entran y salen animados con `@starting-style` y `transition-behavior: allow-discrete` (salida ≈ 70 % de la duración de entrada).
+- Escaparate del hero: 500–700 ms entre piezas; la saliente se va antes de que entre la nueva; sin cortes bruscos ni efectos 3D.
+- Header que se oculta al bajar y reaparece con fondo translúcido al subir; barra de progreso de lectura solo en artículos largos.
+
+**Prohibido:** scroll-jacking o "smooth scroll" que secuestra la rueda, animar todo, rebotes, más de 10 elementos animándose a la vez, cortina en cada clic, transiciones de más de 800 ms, contenido que tarda más de 400 ms en aparecer al entrar en vista.
+
+**Obligatorio con `prefers-reduced-motion: reduce`:** sin cortinas (como mucho un fundido de 150 ms), sin parallax, sin secciones fijadas ni salidas; el contenido aparece directamente.
+```css
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } ::view-transition-group(*) { animation: none !important; } }
+```
+
+> **Por que importa:** Un movimiento nativo, ligado al scroll y con cortinas solo entre páginas da sensación de producto moderno sin bajar los 60 fps ni el Lighthouse.
 
 ## Paso 8 — Validación con contenido real
 
@@ -243,6 +313,11 @@ Rechaza y sustituye:
 - Párrafos centrados de más de 2 líneas.
 - Emojis como iconos o iconos en círculos pastel.
 - Bordes redondeados distintos en cada componente.
+- Botón secundario como texto subrayado, o pareja de CTA con formas o altos distintos.
+- Menú que solo salta a anclas de la misma página; entradas sin submenú cuando hay subpáginas; enlaces del menú que llevan a páginas inexistentes.
+- Web estática sin movimiento, o al revés: todo animado, cortinas en cada clic y transiciones de más de 800 ms.
+- Contenido oculto hasta que carga el JS; LCP que empieza invisible.
+- Textos de negocio escritos a mano dentro de los componentes en vez de salir de datos.
 - Producto encerrado en tarjeta, marco, cápsula o panel en el hero; foto con fondo de estudio cuadrado cuando hay PNG recortado.
 - Recuadros vacíos o mensajes "sube tu imagen" visibles en la web pública.
 - Lorem ipsum o nombres clónicos.
