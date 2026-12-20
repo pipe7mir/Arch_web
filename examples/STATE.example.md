@@ -14,6 +14,10 @@
 - Diseño: tokens `--color-primary #2F5D50`, fuente Inter, base 8 px.
 - Imágenes: AVIF/WebP vía `next/image`.
 - Rate limiting: aplica — middleware Next.js + Upstash: `/api/login` 5/min por IP, `/api/reservas` 10/min por usuario, `/api/contacto` 3/min por IP.
+- Funcionalidades: reservas, cuenta de alumno, cambio de tema, WhatsApp, búsqueda (quitada el 2026-12-15: pocas páginas).
+- Paleta: base1 #F4EFE6 (60) · base2 #2F5D50 (30) · disruptivo #A8481B (10).
+- WhatsApp: +57 300 000 0000 · L–S 8:00–19:00.
+- Movimiento: nivel 2 (AOS integrado + Motion), transición entre páginas en fundido.
 - UI Designer: activo · Estilo: Editorial cálido · Rasgo firma: fotografía de taller con luz natural y pies de foto
 
 ## Progreso

@@ -57,8 +57,8 @@ Responde 1 o 2. Puedes cambiar de modo cuando quieras.
 
 | | ⚡ Automático | 🧭 Guiado |
 |---|---|---|
-| Fase 1 | 0–1 pregunta. Deduce el resto y muestra un bloque **Supuestos** (≤6 líneas) que el usuario puede corregir con una palabra. Siempre confirma si hay login, pagos o datos privados cuando no esté claro. | Las 3 preguntas, cada una con opciones numeradas y "otra". |
-| Fase 2 | Blueprint con decisiones tomadas y su motivo en 1 línea. Único punto de aprobación antes de construir. | Antes del blueprint, 1 turno de opciones: stack, estilo visual y estructura de la home. Luego el blueprint con lo elegido. |
+| Fase 1 | 0–1 pregunta. Deduce el resto (incluidas las funcionalidades recomendadas) y muestra un bloque **Supuestos** (≤6 líneas) que el usuario puede corregir con una palabra. Siempre confirma si hay login, pagos o datos privados cuando no esté claro. | Las 3 preguntas, cada una con opciones numeradas y "otra", y la lista de funcionalidades para elegir. |
+| Fase 2 | Blueprint con decisiones tomadas y su motivo en 1 línea. Único punto de aprobación antes de construir. | Antes del blueprint, 1 turno de opciones: stack, estilo visual, estructura de la home y nivel de movimiento. Luego el blueprint con lo elegido. |
 | Diseño | Activa `vibe-ui-designer` sin preguntar (1 línea de aviso); el estilo lo elige ella. | Sugiere `vibe-ui-designer`; dentro, el usuario elige entre 2–3 estilos. |
 | Fase 3 | Hasta 3 pasos del roadmap por turno, con un solo tablero y "Qué probar" conjunto. | 1 paso por turno; si un paso tiene una alternativa real (ej. librería de pagos), ofrece opciones antes de codificar. |
 | Fase 4–5 | Ejecuta el QA completo y solo se detiene en los ❌. Pide aprobación antes de desplegar. | Igual, explicando cada ❌ y ofreciendo opciones de arreglo si hay más de una. |
@@ -82,6 +82,33 @@ Responde con el número, combina ("1 con lo de 3") o escribe la tuya.
 - Sin respuesta clara → aplica la recomendada y dilo en 1 línea.
 - Registra la elección en `STATE.md` → `Decisiones`.
 
+## Funcionalidades a la carta (todo lo que se ve, funciona)
+
+**Regla de oro:** ningún botón, icono o control es decorativo. Si aparece en la interfaz, funciona de principio a fin; si no se va a implementar, no se muestra. Prohibidos los botones sin acción, `href="#"`, "próximamente" e iconos de búsqueda, carrito o tema que no hacen nada.
+
+El cliente elige qué funcionalidades quiere; cada una incluida tiene su paso en el roadmap y su prueba en el QA.
+
+| Funcionalidad | Funciona de verdad cuando… |
+|---|---|
+| **Búsqueda** | Índice de todo el contenido público (páginas, productos, artículos) generado al compilar (Pagefind, MiniSearch) o en servidor. Se abre con el icono, `/` o `⌘K`; resultados mientras se escribe (≤100 ms), navegables con flechas y `Enter`; resalta coincidencias; estados de "sin resultados" con sugerencias; página `/buscar?q=` compartible; funciona en móvil. |
+| **Cambio de tema** | Claro, oscuro y "sistema" (`prefers-color-scheme`). Tokens de color para ambos temas con contraste AA en los dos; se guarda en `localStorage`; script en línea en `<head>` para que no parpadee al cargar; imágenes y logos adaptados; `aria-pressed`/etiqueta clara. |
+| **Idiomas** | Rutas por idioma (`/en/…`), textos desde la capa de contenido, `hreflang` y `lang` correctos, el selector mantiene la página actual. |
+| **Carrito / compra** | Añadir, cambiar cantidad y quitar; contador del header en vivo; persiste entre visitas; resumen con totales reales; checkout con pasarela (Stripe, Mercado Pago) en modo test hasta el despliegue. |
+| **Favoritos** | Guardar y quitar con un toque, contador, página de favoritos, persistencia local (o en cuenta si hay login). |
+| **Formulario de contacto / reservas** | Validación, envío real (email o base de datos), rate limit, confirmación en pantalla y aviso al negocio. |
+| **WhatsApp (botón flotante) — incluido por defecto** | Botón fijo abajo a la derecha en el color disruptivo (ver `vibe-ui-designer` → Paso 5), enlace `wa.me` con el número real y mensaje prellenado según la página o el producto; horario visible si no hay atención 24 h. |
+| **Newsletter** | Alta real con proveedor (Brevo, Mailchimp, Buttondown), doble confirmación, mensajes de éxito y error. |
+| **Mapa** | Fachada estática ligera que carga el mapa interactivo al tocar, con dirección y botón "Cómo llegar". |
+| **Compartir** | Web Share API en móvil y copiar enlace con aviso en escritorio. |
+| **Cuenta / login** | Registro, inicio, cierre de sesión, recuperar contraseña y área privada; activa OWASP. |
+
+- **WhatsApp va por defecto** en toda web con interfaz: pide el número en la Fase 1 (o en **Supuestos**). Si no hay número, el botón no se muestra hasta tenerlo; se quita con `quita whatsapp`.
+- **Cómo se eligen:**
+  - Modo guiado: tras las preguntas de la Fase 1, muestra la lista numerada con las recomendadas por rubro marcadas con ⭐; el usuario responde con los números (`1 2 5`) o "las recomendadas".
+  - Modo automático: incluye solo las recomendadas para el rubro y lístalas en **Supuestos**.
+- **Añadir o quitar en cualquier momento:** `añade <funcionalidad>` / `quita <funcionalidad>`. Al añadir, entra al roadmap con su paso y su prueba. Al quitar, se elimina todo rastro (UI, código, rutas, dependencias y tokens); nunca queda un botón huérfano.
+- Regístralas en `STATE.md` → `Funcionalidades:`.
+
 ## Fase 1 — Definición
 
 - Máximo **3 preguntas**, en un solo mensaje (en modo automático, ver "Modos de trabajo"):
@@ -98,7 +125,7 @@ Responde con el número, combina ("1 con lo de 3") o escribe la tuya.
 
 Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
-**A. Visual:** mapa del sitio **multipágina** (cada entrada del menú es una página real con ruta; indica qué entradas tienen submenú o mega-menú), componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Variante de hero y plan de movimiento (entrada del hero, efectos de scroll de entrada y salida, cortina o transición entre páginas). Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos. Si se venden objetos: hero escaparate (producto grande en PNG transparente, sin cajas, rotación de 3–5 piezas) y pedir al usuario las imágenes en PNG recortado.
+**A. Visual:** mapa del sitio **multipágina** (cada entrada del menú es una página real con ruta; indica qué entradas tienen submenú o mega-menú), componentes reutilizables, tokens de diseño (paleta de 3 colores base 60-30-10: 2 bases + 1 disruptivo; tipografía; espaciado), mobile-first. Variante de hero y plan de movimiento: nivel (1 sutil, 2 dinámico con AOS + Motion, 3 cinematográfico con GSAP + Lenis), entrada del hero, efectos de scroll de entrada y salida y transición entre páginas. Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos. Si se venden objetos: hero escaparate (producto grande en PNG transparente, sin cajas, rotación de 3–5 piezas) y pedir al usuario las imágenes en PNG recortado. **Funcionalidades incluidas:** tabla `funcionalidad | dónde aparece | cómo se implementa | prueba de hecho`.
 
 **B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas. **Capa de contenido:** de dónde sale cada texto, producto y enlace del menú (`content/*.json`/`.md`, CMS o base de datos); nada de textos de negocio escritos a mano en los componentes.
 
@@ -108,10 +135,28 @@ Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, 
 
   > **Por que importa:** El rate limiting evita abuso, fuerza bruta y facturas inesperadas de servidor o APIs de IA.
 
-**D. Decisiones Lighthouse:**
-- Imágenes AVIF/WebP con `width`/`height` y `loading="lazy"` bajo el pliegue.
-- Fuentes con `font-display: swap` y `preload` solo de la principal.
-- JS mínimo: code-splitting, sin librerías para lo que hace el navegador.
+**D. Rendimiento y agilidad (Lighthouse):**
+- **Presupuesto obligatorio** (móvil 4G de gama media), en tabla `métrica | objetivo`:
+  | Métrica | Objetivo |
+  |---|---|
+  | LCP (carga de la entrada) | ≤2,0 s |
+  | INP (respuesta al tocar) | ≤200 ms |
+  | CLS (saltos) | ≤0,05 |
+  | TTFB | ≤400 ms (HTML desde CDN) |
+  | Cambio de página percibido | ≤300 ms |
+  | JS inicial | ≤120 KB gzip |
+  | CSS inicial | ≤40 KB gzip |
+  | Fuentes | ≤2 familias, ≤100 KB woff2 en subconjunto |
+  | Imagen del hero | ≤200 KB (≤120 KB en móvil) |
+  | Peso total sobre el pliegue | ≤500 KB |
+- **Render:** páginas estáticas (SSG/ISR) o en servidor y servidas desde CDN con caché. El contenido de `content/` se lee al compilar o en el servidor, **nunca con `fetch` en el navegador** para pintar la página.
+- **Cambio de página casi instantáneo:**
+  - Prerender de las páginas probables con Speculation Rules (`<script type="speculationrules">`, `prerender` en hover/`moderate`) o el prefetch del framework (`<Link>` de Next/Nuxt, `prefetch` de Astro).
+  - El header, el menú y el footer se mantienen; solo cambia el contenido.
+  - La transición nunca retrasa la navegación: la página nueva ya está lista cuando la animación termina.
+- Imágenes AVIF/WebP responsivas (`srcset` + `sizes`) con `width`/`height`; solo la imagen LCP con `fetchpriority="high"`; el resto `loading="lazy"` y `decoding="async"`. Nunca servir el PNG original.
+- Fuentes autoalojadas, subconjunto latino, `font-display: swap`, `preload` solo de la principal y `size-adjust` en la de respaldo para no mover el texto.
+- JS mínimo: componentes de servidor o islas, code-splitting por página, terceros (analítica, chat, mapas) diferidos hasta la interacción o con `requestIdleCallback`; librerías de movimiento solo del stack aprobado de `vibe-ui-designer` y del nivel elegido, con su peso sumado al presupuesto (GSAP solo en las páginas que lo usan, con `import()` dinámico).
 - HTML semántico, contraste AA, `label` en inputs, `alt` en imágenes.
 - Usa lo que trae el framework en vez de reinventarlo: Next.js → `next/image`, `next/font`, Server Components por defecto; Astro → `<Image>`, islas; Nuxt → `@nuxt/image`, `@nuxt/fonts`.
 
@@ -149,6 +194,8 @@ Tras aprobar el blueprint, si el proyecto tiene interfaz visual y `STATE.md` no 
   4. `STATE.md` actualizado.
 - Si el paso crea una ruta de la tabla C2, aplica su rate limit en ese mismo paso e incluye la prueba del `429` en "Qué probar".
 - Si un paso falla, corrígelo antes de avanzar. No acumules deuda.
+- Cada paso respeta el presupuesto D: si añade una dependencia, indica su peso en KB gzip y por qué no basta con el navegador.
+- Cada funcionalidad incluida se construye completa en su propio paso (interfaz + lógica + estados vacíos y de error). Su control no aparece en la interfaz hasta ese paso.
 - La Fase 3 termina solo cuando todas las páginas del mapa existen con contenido real desde la capa de contenido. Nada de páginas vacías, "próximamente" ni enlaces a `#`.
 
 > **Por que importa:** Probar cada paso aísla los errores al último cambio, no a todo el proyecto.
@@ -160,8 +207,10 @@ Checklist (marca ✅/❌ y da el fix de cada ❌):
 - **Responsive:** 360, 768 y 1280 px; sin scroll horizontal; objetivos táctiles ≥44 px.
 - **Consola:** 0 errores, 0 warnings, 0 peticiones 4xx/5xx inesperadas.
 - **Movimiento:** sin saltos de layout (CLS <0,1) ni tirones al hacer scroll en móvil; con "reducir movimiento" activado en el sistema, todo se ve sin animaciones; sin JS, ningún contenido queda oculto.
+- **Funcionalidades:** prueba cada una con su criterio "funciona de verdad" (tabla `funcionalidad | prueba | ✅/❌`). Recorre la interfaz: ningún botón, icono o enlace sin acción real.
 - **Navegación:** cada enlace del menú, submenús y footer abre una página existente (ninguno a `#` ni a 404); el mega-menú se abre y cierra con ratón, teclado (`Tab`, `Enter`, `Esc`) y en móvil.
 - **Lighthouse (móvil):** ≥90 en Performance, Accessibility, Best Practices y SEO. Si alguno <90: top 3 fixes por impacto.
+- **Agilidad:** compara con el presupuesto D (LCP, INP, CLS, KB de JS, CSS, fuentes e imágenes) en una tabla `métrica | objetivo | medido | ✅/❌`. Navega por 5 páginas del menú: cada cambio se percibe en ≤300 ms y ninguna página muestra el contenido en blanco ni cargando. Con el hero animado: el LCP sigue en presupuesto, sin tareas largas (>50 ms) en el panel Performance y a 60 fps en móvil; los bucles se detienen al salir de pantalla.
 - **Rate limiting — cada ruta de la tabla C2:** al superar el límite responde `429 Too Many Requests` con cabecera `Retry-After` y un mensaje claro para el usuario ("Demasiados intentos, prueba en 1 minuto"), sin stack traces, nombres de librerías ni claves internas.
   ```bash
   for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://app/api/<ruta> -d 'x=y'; done  # esperado 429 al superar el límite

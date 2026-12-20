@@ -6,6 +6,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [Sin publicar]
 
 ### Añadido
+- **Botón flotante de WhatsApp por defecto**: abajo a la derecha, color disruptivo, entrada y una sola pulsación, píldora con texto al pasar el ratón, mensaje prellenado según la página y convivencia con cookies, menús y teclado móvil. `arch-web` pide el número en la Fase 1.
+- `vibe-ui-designer`: **tarjeta de producto en cristal** para catálogos: isla sin bordes con `backdrop-filter`, degradado con el color de cada pieza, manchas de luz de la paleta detrás, radio coherente con el estilo (concéntrico por dentro), reflejo que sigue al cursor, variante clara y respaldo sin desenfoque. Nuevos tokens `--radius-card` y `--glass-*`.
+- `vibe-ui-designer`: **niveles de movimiento** (1 sutil, 2 dinámico, 3 cinematográfico) y **stack aprobado** de librerías: AOS, Motion (antes Framer Motion), GSAP ScrollTrigger, Lenis, SplitText, Embla, dotLottie y AutoAnimate, con su integración y su peso dentro del presupuesto.
+- `vibe-ui-designer`: **AOS integrado** con la API `data-aos` (entrada y salida con `mirror`) implementado con `IntersectionObserver` + CSS en ≤1,5 KB, sin ocultar contenido si falla el JS; el paquete `aos` queda como alternativa.
+- `vibe-ui-designer`: **capa cinematográfica del hero escaparate**: luz de estudio que respira y cambia de tono con cada pieza, levitación con sombra sincronizada, cambio de pieza con máscara y precio que rueda, tipografía de fondo, profundidad con el cursor, acercamiento al hacer scroll y giro de producto en vídeo opcional.
+- `vibe-ui-designer`: **rendimiento del hero**: HTML del servidor con CSS crítico, precarga de la primera pieza, resto en reposo, JS propio ≤4 KB, bucles pausados fuera de pantalla y `content-visibility` bajo el pliegue.
+- Sombra del producto generada por la web y revisión de los PNG (halos, restos de suelo) antes de publicarlos.
+- `arch-web`: **funcionalidades a la carta** (búsqueda, cambio de tema, idiomas, carrito, favoritos, formularios, WhatsApp, newsletter, mapa, compartir y cuenta), cada una con su criterio "funciona de verdad", paso propio en el roadmap y prueba en el QA. Comandos `añade` y `quita`.
+- Regla "todo lo que se ve, funciona": prohibidos los controles decorativos, `href="#"` y "próximamente".
+- `arch-web`: **presupuesto de rendimiento y agilidad** en el blueprint (LCP ≤2,0 s, INP ≤200 ms, CLS ≤0,05, cambio de página ≤300 ms, JS inicial ≤120 KB, hero ≤200 KB), render estático o en servidor desde CDN, prerender con Speculation Rules y QA con tabla de métricas medidas.
 - `arch-web`: **modos de trabajo** elegidos al empezar: ⚡ automático (supuestos editables, hasta 3 pasos por turno, solo aprueba plan y despliegue) y 🧭 guiado (opciones en cada decisión importante). Comandos `modo auto`, `modo guiado` y `opciones`.
 - `arch-web`: **formato estándar de opciones**: máx. 3 por decisión, una recomendada, respuesta por número o combinadas (`A1 B2`).
 - `vibe-ui-designer`: respeta el modo; en guiado ofrece 2–3 estilos con muestra de colores, fuentes y rasgo firma.
@@ -20,6 +30,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `arch-web`: el blueprint pide el hero escaparate y las imágenes en PNG cuando la web vende objetos.
 
 ### Cambiado
+- Paleta obligatoria de **3 colores base**: base 1 (60 %), base 2 (30 %) y disruptivo (10 %); los tonos derivados no cuentan y los colores extra solo si el usuario los pide.
+- Las librerías de movimiento pasan de evitarse a usarse desde un stack aprobado según el nivel; el scroll suave se permite solo con Lenis configurado.
+- Movimiento más ágil: entrada del hero ≤600 ms y solo en la primera visita, transición entre páginas por defecto en fundido de 200 ms, cortina de marca opcional ≤450 ms y nunca tapando una carga.
+- El contenido de `content/` se lee al compilar o en el servidor, nunca con `fetch` en el navegador.
 - Botones de acción en **píldora**; el secundario es siempre un botón real (contorno o tonal), y el enlace con flecha queda prohibido en hero, header y bandas de CTA.
 - El menú deja de saltar a anclas de una sola página: cada entrada es una página real.
 - Sin imagen, el hero pasa a ser tipográfico: prohibidos los recuadros vacíos y los avisos "sube tu imagen" en la web pública.

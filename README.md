@@ -53,6 +53,12 @@ Las opciones llegan así; respondes con el número (`2`), combinando (`1 con lo 
 3. Tech dinámico — energía y contraste · menos cálido
 ```
 
+### Funcionalidades a la carta
+
+**Botón flotante de WhatsApp incluido por defecto** (abajo a la derecha, en el color disruptivo, con mensaje según la página). Además: búsqueda, cambio de tema claro/oscuro, idiomas, carrito, favoritos, formularios, newsletter, mapa, compartir y cuenta de usuario. En modo guiado eliges cuáles quieres; en automático se incluyen las recomendadas para tu rubro. Cámbialas cuando quieras con `añade <funcionalidad>` o `quita <funcionalidad>`.
+
+**Todo lo que se ve, funciona:** cada funcionalidad se construye completa y se prueba en el QA; si no se implementa, no aparece. Nada de iconos de adorno ni botones "próximamente".
+
 ### Las 5 fases
 
 | Fase | Qué pasa | Qué haces tú |
@@ -66,7 +72,7 @@ Las opciones llegan así; respondes con el número (`2`), combinando (`1 con lo 
 
 ### Comandos útiles
 
-`continúa` · `estado` (muestra STATE.md) · `modo auto` · `modo guiado` · `opciones` (pide alternativas para la decisión actual) · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
+`continúa` · `estado` (muestra STATE.md) · `modo auto` · `modo guiado` · `opciones` (pide alternativas para la decisión actual) · `añade <funcionalidad>` · `quita <funcionalidad>` · `pasa a fase N` · `usa los defaults` · `omitir` · `QA` · `despliega`
 
 ---
 
@@ -75,7 +81,7 @@ Las opciones llegan así; respondes con el número (`2`), combinando (`1 con lo 
 Vive en [`companions/vibe-ui-designer/`](companions/vibe-ui-designer/SKILL.md) y **se instala junto a `arch-web`**.
 
 - **Cuándo actúa:** al terminar la Fase 2, si el proyecto tiene interfaz, `arch-web` recomienda activarla. También puedes llamarla sola: *"define la paleta y los tokens de mi web"*.
-- **Qué entrega:** un estilo visual elegido según el rubro (premium minimal, sistema amable, tech dinámico, editorial cálido o corporativo sobrio) con un rasgo firma propio, paleta 60-30-10 con contraste AA, escala tipográfica fluida, espaciado calculado (escala de 8 px y proporción 1:2:4), botones en píldora (primario relleno + secundario de contorno o tonal, nunca un enlace subrayado), header con mega-menú y web multipágina, contenido dinámico desde datos, formularios por pasos horizontales, footer limpio, hero con 4 variantes según el objetivo, movimiento nativo (entrada del hero, efectos de scroll de entrada y salida, cortinas entre páginas), `styles/tokens.css` y una checklist contra el diseño genérico de IA y de plantilla antigua.
+- **Qué entrega:** un estilo visual elegido según el rubro (premium minimal, sistema amable, tech dinámico, editorial cálido o corporativo sobrio) con un rasgo firma propio, paleta de 3 colores base (2 bases + 1 disruptivo en 60-30-10; más colores solo si los pides) con contraste AA, escala tipográfica fluida, espaciado calculado (escala de 8 px y proporción 1:2:4), botones en píldora (primario relleno + secundario de contorno o tonal, nunca un enlace subrayado), header con mega-menú y web multipágina, contenido dinámico desde datos, formularios por pasos horizontales, footer limpio, hero con 4 variantes según el objetivo, movimiento en 3 niveles (sutil con CSS; dinámico con AOS y Motion, antes Framer Motion; cinematográfico con GSAP ScrollTrigger y Lenis) con entrada del hero, efectos de scroll de entrada y salida, transiciones entre páginas rápidas) y presupuesto de velocidad, `styles/tokens.css` y una checklist contra el diseño genérico de IA y de plantilla antigua.
 - **Es opcional:** si dices "omitir" o ya tienes diseño, el flujo sigue directo a la Fase 3.
 
 ---

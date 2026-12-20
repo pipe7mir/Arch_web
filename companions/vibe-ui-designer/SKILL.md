@@ -19,7 +19,7 @@ Produce un sistema visual listo para codificar en **≤3 turnos**. No escribe co
 
 1. 3 adjetivos de la marca (ej.: cercana, precisa, cálida).
 2. ¿Colores o logo existentes? ¿Alguna web de referencia?
-3. ¿Modo oscuro: sí, no o después?
+3. ¿Cambio de tema claro/oscuro: sí, no o después? (si `STATE.md` → `Funcionalidades:` ya lo dice, no preguntes).
 
 Modo automático o "decide tú": no preguntes; deduce la dirección del rubro y de `STATE.md`, escríbela en 2 líneas y continúa.
 
@@ -38,8 +38,9 @@ Con las respuestas y el rubro de `STATE.md`:
 3. Regístralos en `STATE.md` (`Estilo: <base> [+ acento] · Rasgo firma: ...`). Los pasos 2–7 aplican los valores de ese estilo.
 4. **Si la web vende objetos**, recomienda al usuario, en 1 línea y antes de construir:
    ```
-   📦 Para el escaparate, prepara cada producto en PNG con fondo transparente, recortado, mín. 2000 px en el lado largo, misma luz y ángulo en todos. La web los publicará optimizados en WebP/AVIF.
+   📦 Para el escaparate, prepara cada producto en PNG con fondo transparente, recortado, mín. 2000 px en el lado largo, misma luz y ángulo en todos, y sin sombra ni restos de suelo o fondo (la web genera la sombra). La web los publicará optimizados en WebP/AVIF.
    ```
+   Antes de usarlos, revisa cada PNG sobre fondo oscuro y claro: si quedan halos, manchas de suelo o bordes dentados, avisa al usuario y pide otro recorte (o límpialo con una herramienta de recorte) en lugar de publicarlo.
 
 > **Por que importa:** Un estilo elegido por necesidad del cliente y un rasgo firma constante dan identidad propia en lugar de una plantilla neutra.
 
@@ -55,19 +56,26 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
 | **Editorial cálido** | Gastronomía, artesanía, boutique, turismo, bienestar | Neutros papel, 1 acento terroso | Serif de display (Fraunces, Lora) + sans legible | Radios pequeños (`4–10px`) | Fotografía natural de luz cálida; aparición suave | Composición tipo revista: asimetría 40/60 y pies de foto |
 | **Corporativo sobrio** | Legal, finanzas, salud, B2B, industria | Neutros fríos, azul o verde profundo, semánticos claros | Sans sobria (IBM Plex Sans, Source Sans 3) | Radios pequeños, divisores de `1px` | Fotografía real del equipo y del lugar, datos y gráficos; movimiento mínimo | Cifras clave grandes y tablas comparativas limpias |
 
-## Paso 2 — Paleta 60-30-10
+## Paso 2 — Paleta 60-30-10: 2 bases + 1 disruptivo
+
+Toda paleta tiene **exactamente 3 colores base**:
 
 | Rol | % de superficie | Uso |
 |---|---|---|
-| Dominante | 60 % | Fondos y grandes áreas |
-| Secundario | 30 % | Superficies, tarjetas, texto principal |
-| Acento | 10 % | Solo CTA, enlaces y estados activos |
+| **Base 1 · dominante** | 60 % | Fondos y grandes áreas |
+| **Base 2 · secundario** | 30 % | Texto principal, bandas alternas, superficies, footer |
+| **Disruptivo** | 10 % | CTA primario, botón flotante de WhatsApp, enlaces clave y estados activos |
 
-- Añade semánticos: `success`, `warning`, `danger`, `info`.
+- **El disruptivo rompe de verdad:** contrasta en tono con las dos bases (complementario o análogo lejano), no es un tono más oscuro de una de ellas.
+- **Tonos derivados no cuentan como colores nuevos:** la escala de cada base (50–900), transparencias, mezclas con `color-mix()` y el tinte de cada producto en la tarjeta de cristal (≤22 %, mezclado con la base 2).
+- **Más colores solo si el usuario los pide** (colores de marca extra): se registran como `extra`, con un uso concreto y limitado, y nunca ocupan el 10 % del disruptivo.
+- **Tema oscuro:** la base 2 pasa a dominante y la base 1 a secundaria; el disruptivo mantiene su tono y ajusta su luminosidad para el contraste.
+- Regístrala en `STATE.md`: `Paleta: base1 #… (60) · base2 #… (30) · disruptivo #… (10)`.
+- Añade semánticos (`success`, `warning`, `danger`, `info`) solo para estados, nunca como decoración.
 - Escala de 5 tonos por color (50, 100, 500, 700, 900).
 - Indica el contraste de cada par texto/fondo usado (mín. `4.5:1` en texto normal).
 - Neutros tintados (levemente cálidos o fríos según el rubro) en vez de `#000`/`#FFF` puros: ej. fondo `#F7F5F0`, texto `#1C2B36`.
-- Acento **solo** en CTA principal, enlaces clave y estados activos. Nunca en fondos de sección, iconos decorativos ni titulares.
+- Disruptivo **solo** en CTA principal, botón flotante de WhatsApp, enlaces clave y estados activos. Nunca en fondos de sección, iconos decorativos ni titulares.
 - Prohibidos los degradados morado/azul genéricos y los brillos neón, salvo justificación explícita de marca.
 
 > **Por que importa:** Si el acento aparece en todo, el usuario ya no sabe dónde hacer clic.
@@ -84,7 +92,7 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
 
 ## Paso 4 — Composición y jerarquía (anti-islas)
 
-- **Cero `card-soup`:** prohibido envolver cada elemento en una tarjeta con borde, sombra y `border-radius` exagerado.
+- **Cero `card-soup`:** prohibido envolver cada elemento en una tarjeta con borde, sombra y `border-radius` exagerado. Excepción: la tarjeta de producto en cristal del Paso 5 en catálogos y destacados.
 - **Composición continua:** padding de sección `clamp(4rem, 8vw, 7rem)`, cambios suaves de fondo por banda (`--color-bg` ↔ `--color-bg-alt`) y divisores finos de `1px` (`--color-line`).
 - **Elevación:** máx. 1 nivel de borde/sombra por pantalla, y solo para agrupar elementos interactivos reales (formulario, tabla, comparativa).
 - **Grillas con propósito:** 40/60, 50/50 con aire o lista horizontal con divisores. Prohibido el patrón "hero centrado + 3 tarjetas iguales".
@@ -94,14 +102,14 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
   - Proximidad 1 : 2 : 4 → elementos relacionados `16px`, bloques dentro de una sección `32–48px`, secciones `--section-pad`. Lo que está junto se lee como grupo.
   - Contenedor `max-width: 1200–1280px` con márgenes laterales `clamp(1rem, 4vw, 2.5rem)`; todo se alinea a las mismas columnas de una grilla de 12.
   - Alto mínimo de bloque hero: `min(88svh, 760px)`; nunca pantallas medio vacías ni bloques apretados.
-- **Menos elementos compitiendo:** por vista, 1 titular, 1 CTA primario, 1 imagen protagonista y máx. 3 tamaños de texto visibles. Si un elemento no ayuda a decidir, se quita.
+- **Menos elementos compitiendo:** por vista, 1 titular, 1 CTA primario (el botón flotante de WhatsApp no cuenta), 1 imagen protagonista y máx. 3 tamaños de texto visibles. Si un elemento no ayuda a decidir, se quita.
 - **Longitud con criterio (no scroll infinito):**
   - Landing de máx. 6 secciones; el resto del contenido va a páginas propias.
   - Colecciones (productos, galería, testimonios, servicios) en patrones horizontales: carrusel con `scroll-snap`, tabs o segmentos. Catálogos con paginación o "Cargar más", nunca scroll infinito.
   - Detalles secundarios (FAQ, condiciones) en acordeones `<details>`.
 - **Web multipágina, no un HTML interminable:** cada entrada del menú es una página real con su ruta (`/piezas`, `/taller`). Prohibido que el menú solo salte a anclas `#seccion` de la misma página, salvo que el usuario pida una one-page. Header y mega-menú: ver Paso 5.
 - **Dinámico, sin textos quemados:**
-  - Todo el contenido (menú, productos, textos de secciones, footer) sale de datos: `content/*.json`/`.md`, CMS o base de datos. Los componentes reciben props; ningún texto de negocio escrito a mano dentro del JSX/HTML.
+  - Todo el contenido (menú, productos, textos de secciones, footer) sale de datos: `content/*.json`/`.md`, CMS o base de datos. Los componentes reciben props; ningún texto de negocio escrito a mano dentro del JSX/HTML. Ese contenido se lee al compilar o en el servidor, nunca con `fetch` en el navegador para pintar la página.
   - Menos texto y más interacción: tabs o controles segmentados que cambian el contenido en el sitio, filtros de catálogo instantáneos con estado en la URL (`?categoria=ceramica`), vista rápida de producto, carruseles con `scroll-snap`.
   - Transiciones entre páginas con View Transitions API (fallback sin animación) y skeletons mientras carga, nunca pantallas en blanco.
 - **Principios de producto premium** (aplican a todos los estilos):
@@ -134,7 +142,7 @@ Objetivo: en 5 segundos el visitante sabe qué es, para quién y qué hacer.
 ### Hero escaparate de producto (obligatorio si la web vende objetos)
 
 El hero es una vitrina, no un bloque de texto con una caja al lado.
-- **Producto libre, sin contenedor:** PNG/WebP transparente directamente sobre el fondo de la sección. Prohibido meterlo en tarjeta, marco, cápsula, borde, radio o panel con otro fondo. Solo se permite una sombra de suelo suave bajo el objeto.
+- **Producto libre, sin contenedor:** PNG/WebP transparente directamente sobre el fondo de la sección. Prohibido meterlo en tarjeta, marco, cápsula, borde, radio o panel con otro fondo. La sombra de suelo la genera la web (elemento propio bajo el objeto con un degradado radial en forma de elipse), nunca viene pintada en el PNG.
 - **Escala de vitrina:** el producto ocupa 55–70 % del alto del hero en escritorio y ≥45 % en móvil; puede romper la grilla y solapar el titular (titular detrás, producto delante).
 - **Texto mínimo y orientado a vender:** nombre de la pieza (≤5 palabras), 1 línea de valor o precio, 1 CTA primario de compra ("Comprar", "Ver pieza") + 1 secundario en píldora. Nada más en pantalla.
 - **Rotación de productos, una pieza por pantalla:**
@@ -143,7 +151,21 @@ El hero es una vitrina, no un bloque de texto con una caja al lado.
   - Indicador discreto: contador `01 / 04` y una línea de progreso fina. Sin flechas gruesas, sin puntos grandes, sin textos superpuestos al objeto.
   - Se pausa con hover, foco, pestaña oculta y con un botón de pausa visible (WCAG 2.2.2). Deslizable con el dedo en móvil y con flechas de teclado.
   - Con `prefers-reduced-motion`: no avanza solo; muestra el primer producto y controles manuales.
-- **Rendimiento:** la primera pieza con `fetchpriority="high"` y sin `lazy` (es el LCP); las demás `loading="lazy"`. Formato servido WebP/AVIF con alfa y `width`/`height` fijos.
+- **Capa cinematográfica** (elige 3–4; todas con `transform`/`opacity` en capas propias; con CSS en nivel 1 y con Motion en niveles 2–3):
+  - **Luz de estudio:** un foco radial suave detrás del producto, pre-renderizado en una capa propia que "respira" con `opacity` (`.85↔1`, 6–8 s). Al cambiar de pieza, la luz y el tinte de fondo se funden al color de la nueva (dos capas que alternan `opacity`, nunca animando el degradado).
+  - **Levitación:** el producto flota en bucle lento (`translateY ±6px`, `rotate ±1deg`, 6–8 s, `ease-in-out`) y su sombra se encoge y aclara en sincronía.
+  - **Cambio de pieza como un corte de cine:** la saliente sale con `scale(.94)` + `translateX(-6%)` + `opacity 0` (350 ms); la nueva entra desde `translateX(8%)` + `scale(1.04)` revelándose con máscara (`clip-path: circle()` desde el centro del objeto o barrido lateral) en 600–700 ms con `--ease-emphasized`. El nombre cambia por líneas con máscara y el precio rueda dígito a dígito (cada dígito sube en `translateY`).
+  - **Tipografía de fondo:** el material o la colección (`TERRACOTA`) en `18–24vw`, contorno o `opacity .05`, detrás del producto, desplazándose en horizontal muy lento; cambia con la pieza.
+  - **Profundidad con el cursor** (solo `pointer: fine`): el producto se mueve `8–12px` en sentido contrario al cursor, la tipografía de fondo `4px`, con `requestAnimationFrame` y suavizado.
+  - **Salida al hacer scroll:** el producto se acerca (`scale 1→1.15`) y se centra mientras el texto sube y se atenúa, ligado al scroll (`animation-timeline: view()`).
+  - **Giro de producto opcional:** vídeo corto en bucle (360°, 4–6 s, AV1/H.264 sin audio, ≤1,5 MB) que sustituye a la foto solo tras la carga, si la pieza está visible, la conexión es rápida y no hay "ahorro de datos". Su `poster` es la foto (el LCP).
+- **Rendimiento del hero** (el efecto nunca empeora el LCP):
+  - Hero pintado en el HTML del servidor con su CSS crítico en línea; la primera pieza precargada (`<link rel="preload" as="image" imagesrcset… fetchpriority="high">`), ≤200 KB, AVIF/WebP con alfa en 3 tamaños (`srcset`) con `width`/`height` fijos. El PNG original nunca se sirve.
+  - Las demás piezas se precargan en reposo (`requestIdleCallback`, `fetchpriority="low"`) antes de su turno.
+  - La lógica del escaparate en JS propio ≤4 KB gzip (nivel 1) o con Motion ya incluido en el stack (niveles 2–3), cargada como módulo diferido; el hero se ve completo antes de que llegue.
+  - Cada capa animada en su propia capa de composición (`will-change: transform` solo mientras anima); bucles pausados cuando el hero sale de pantalla, la pestaña se oculta o el usuario pausa (`animation-play-state: paused`).
+  - Secciones bajo el pliegue con `content-visibility: auto` y `contain-intrinsic-size` para que el navegador solo trabaje en el hero al cargar.
+  - Con `prefers-reduced-motion` o "ahorro de datos": sin bucles, sin cursor ni vídeo; queda la luz estática y el cambio de pieza en fundido simple.
 - **Sin imagen todavía:** el hero se vuelve tipográfico (titular grande + CTA). Nunca un recuadro vacío ni avisos tipo "Sube tu imagen" en la web pública; esos mensajes van solo en el panel de administración.
 
 > **Por que importa:** Un objeto grande, recortado y sin cajas alrededor se percibe como producto premium y lleva la mirada directo a la compra.
@@ -167,7 +189,7 @@ El hero es una vitrina, no un bloque de texto con una caja al lado.
 > **Por que importa:** Una jerarquía de botones clara le dice al usuario qué hacer primero sin que las acciones compitan entre sí.
 
 **Navegación: header y mega-menú** (patrón de las webs de producto grandes):
-- **Header:** `56–64px`, fijo; logo a la izquierda, 4–6 entradas, y a la derecha búsqueda (icono) + secundario y primario en píldora `40px`. Al bajar se oculta, al subir reaparece con fondo translúcido (`backdrop-filter: blur(16px)`). La página activa se marca.
+- **Header:** `56–64px`, fijo; logo a la izquierda, 4–6 entradas, y a la derecha solo las funcionalidades incluidas en `STATE.md` (búsqueda, cambio de tema, idioma, favoritos, carrito; cada una funcional, ver `arch-web` → "Funcionalidades a la carta") + secundario y primario en píldora `40px`. En móvil, las que no caben pasan al panel del menú. Al bajar se oculta, al subir reaparece con fondo translúcido (`backdrop-filter: blur(16px)`). La página activa se marca.
 - **Mega-menú** para entradas con subpáginas: al pasar el ratón (con 150 ms de intención) o con clic/Enter se despliega un panel a todo el ancho bajo el header, del mismo color que él, y el resto de la página se atenúa.
   - Columna 1 "Explorar": ≤8 enlaces grandes (`1.5–2rem`, peso 600). Columna 2: ≤8 enlaces pequeños secundarios con una etiqueta gris arriba. Columna 3 opcional: 1 producto destacado (PNG) con botón.
   - Animación: el panel abre con `opacity` + `translateY(-8px)` en 200–250 ms y los enlaces entran escalonados 20 ms. Cierra con `Esc`, al salir el ratón (300 ms de margen) o al perder el foco.
@@ -188,6 +210,29 @@ El hero es una vitrina, no un bloque de texto con una caja al lado.
 
 > **Por que importa:** Dividir y revelar los campos en pasos cortos reduce el abandono, sobre todo en móvil.
 
+**Tarjeta de producto en cristal (catálogo y destacados):**
+Cada producto es una isla independiente de cristal: sin bordes, con un degradado de la paleta y el producto recortado flotando dentro. Es el único nivel de elevación de las páginas de catálogo.
+- **Fondo que le da sentido al cristal:** detrás de la grilla, una capa de 2–3 manchas de luz grandes y difuminadas con los colores de la paleta (acento y neutros al 10–20 %), fijas o con deriva muy lenta. Sin ese fondo, `backdrop-filter` no se ve y la tarjeta parece una caja plana.
+- **Cristal:** fondo translúcido (`--glass-bg`) + `backdrop-filter: blur(var(--glass-blur)) saturate(140%)` + degradado propio de la pieza: `linear-gradient(160deg, color-mix(in oklab, var(--tint) 22%, transparent), transparent 65%)`. `--tint` sale del dato `color` del producto en la capa de contenido; si no hay, el acento.
+- **Sin bordes:** prohibido `border` y contorno de 1 px. El canto se insinúa con un brillo interior en la parte superior (`box-shadow: inset 0 1px 0 var(--glass-highlight)`) y una sombra exterior muy amplia y suave del color del fondo, nunca gris.
+- **Radio coherente con la página:** `--radius-card` según el estilo (premium y sistema amable `24–28px`, editorial `16–20px`, tech y corporativo `8–12px`). Los elementos de dentro usan radio concéntrico: `radio interior = --radius-card − padding`.
+- **Contenido:** producto recortado ocupando 70–80 % del alto de la zona de imagen, con la sombra generada por la web; debajo, dentro de la misma isla: material o colección en versalitas, nombre y precio con `tabular-nums`. Botón de añadir o favorito solo si esa funcionalidad está incluida.
+- **Interacción:** al pasar el ratón o enfocar, el cristal se aclara (`--glass-bg-hover`), la pieza sube `6px` y escala `1.03` y un reflejo de luz sigue al cursor (pseudo-elemento que se mueve con `transform`). Se anima la pieza y el reflejo, no la tarjeta, para que el desenfoque no se recalcule. Toda la isla es un único enlace a la ficha, con foco visible.
+- **Tema claro:** cristal blanco (`rgb(255 255 255 / .55)`) sobre manchas de la paleta más suaves; mismo radio, mismo brillo.
+- **Rendimiento:** desenfoque ≤20 px y solo en las tarjetas de la grilla visible (las de fuera de pantalla con `content-visibility: auto`); con `@supports not (backdrop-filter: blur(1px))` o `prefers-reduced-transparency: reduce`, fondo sólido translúcido sin desenfoque. Contraste AA del texto comprobado sobre la zona más clara del degradado.
+- Entran con `data-aos="fade-up"` escalonado (60 ms, máx. 4 por fila).
+
+> **Por que importa:** Una isla de cristal con el color de cada pieza destaca el producto sin la rigidez de una caja con borde y mantiene la paleta en toda la página.
+
+**Botón flotante de WhatsApp (incluido por defecto):**
+- Círculo de `56px` (`60–64px` en escritorio) fijo abajo a la derecha, a `16–24px` de los bordes y respetando `env(safe-area-inset-bottom)`. Fondo del **color disruptivo**, icono oficial de WhatsApp en SVG en línea, en blanco o en la base 1 según el contraste (mín. 3:1), y sombra amplia del color del fondo.
+- **Notorio sin molestar:** entra con `scale(.6)→1` + `opacity` 1 s después de la carga; a los 8 s, una sola pulsación (anillo que se expande y desvanece) y no vuelve a repetirse; al pasar el ratón se despliega en píldora con un texto corto ("¿Hablamos?") y, si hay horario, "Respondemos en ~15 min".
+- **Funciona de verdad:** enlace `https://wa.me/<número>?text=<mensaje>` con el número real de `STATE.md` y un mensaje prellenado según la página ("Hola, me interesa la Vasija Terracota Alta"), `target="_blank" rel="noopener"`, `aria-label="Escríbenos por WhatsApp"` y evento de analítica si la hay. Sin scripts ni widgets de terceros.
+- **Convive con el resto:** por encima del contenido y por debajo de menús, diálogos y carrito (`--z-fab`); sube si aparece un aviso de cookies o una barra inferior; se oculta mientras el teclado del móvil está abierto en un formulario y en el checkout.
+- Con `prefers-reduced-motion`: aparece sin escala ni pulsación.
+
+> **Por que importa:** Un contacto directo siempre a mano, en el color que más destaca, convierte visitas en conversaciones sin tapar el contenido.
+
 **Footer (cierre limpio):**
 - Una banda de cierre opcional antes del footer con 1 frase + CTA primario.
 - Footer de máx. 3 columnas: marca + 1 frase, enlaces clave (≤6), contacto y horario. Debajo, una fila con legal, año y redes en iconos lineales monocromos.
@@ -198,11 +243,11 @@ El hero es una vitrina, no un bloque de texto con una caja al lado.
 
 ## Paso 6 — Tokens CSS
 
-Entrega `styles/tokens.css` completo:
+Entrega `styles/tokens.css` completo. Si el cambio de tema está incluido, define también los tokens del tema oscuro en `[data-theme="dark"]` (y en `@media (prefers-color-scheme: dark)` cuando el usuario elige "sistema"), con contraste AA comprobado en ambos temas; nunca un tema "invertido" automático:
 
 ```css
 :root {
-  /* color */
+  /* color: base 1 = --color-bg (60) · base 2 = --color-text (30) · disruptivo = --color-accent (10); el resto son derivados */
   --color-bg: #F7F5F0;  --color-bg-alt: #EFEBE3;  --color-surface: #FBFAF7;  --color-text: #1C2B36;
   --color-line: #DDD6CA;  --color-accent: #B84F1F;  --color-accent-hover: #963F17;
   /* tipografía (fluida) */
@@ -218,10 +263,15 @@ Entrega `styles/tokens.css` completo:
   --btn-h: 48px;  --btn-h-sm: 40px;  --btn-pad-x: 1.5em;  --btn-radius: 999px;
   --btn-secondary-border: 1.5px solid var(--color-accent);  --btn-tonal-bg: var(--color-bg-alt);  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text);
   /* forma (1 solo nivel de elevación por pantalla) */
-  --border-hair: 1px solid var(--color-line);  --radius-sm: 6px;  --radius-md: 10px;
+  --border-hair: 1px solid var(--color-line);  --radius-sm: 6px;  --radius-md: 10px;  --radius-card: 20px;
+  /* cristal (tarjetas de producto) */
+  --glass-bg: rgb(255 255 255 / .06);  --glass-bg-hover: rgb(255 255 255 / .10);  --glass-blur: 18px;
+  --glass-highlight: rgb(255 255 255 / .10);  --tint: var(--color-accent);
+  /* botón flotante de WhatsApp */
+  --fab-size: 56px;  --fab-offset: clamp(1rem, 3vw, 1.5rem);  --z-fab: 40;
   --shadow-1: 0 1px 2px rgb(28 43 54 / .06), 0 4px 12px rgb(28 43 54 / .06);
   /* movimiento */
-  --dur-fast: 150ms;  --dur-base: 250ms;  --dur-reveal: 600ms;  --dur-curtain: 350ms;  --stagger: 80ms;
+  --dur-fast: 150ms;  --dur-base: 220ms;  --dur-reveal: 450ms;  --dur-page: 200ms;  --dur-curtain: 220ms;  --stagger: 60ms;
   --ease-out: cubic-bezier(.2,.8,.2,1);  --ease-emphasized: cubic-bezier(.16,1,.3,1);  --ease-curtain: cubic-bezier(.65,0,.35,1);
 }
 ```
@@ -230,16 +280,64 @@ Entrega `styles/tokens.css` completo:
 
 ## Paso 7 — Sistema de movimiento: entradas, salidas, cortinas y scroll
 
-**Nativo primero:** CSS scroll-driven animations (`animation-timeline: view()`/`scroll()`), View Transitions API y `@starting-style`. JavaScript solo como fallback (`IntersectionObserver`) o para lo que CSS no puede (contadores, escaparate); si hace falta librería, una ligera (Motion) y nunca para lo que ya hace el navegador.
-- Anima solo `transform`, `opacity` y `clip-path` (este último solo en cortinas y revelados).
-- Mejora progresiva: sin JS o sin soporte, todo el contenido se ve en su sitio. Ningún elemento queda oculto esperando una animación.
-- El elemento LCP (imagen o titular del hero) nunca empieza en `opacity: 0`: se anima con `transform` o `clip-path`.
+**Niveles de movimiento** (se eligen en el blueprint; modo guiado → opciones; modo automático → nivel 2):
 
-**1. Carga: secuencia de entrada del hero** (≤900 ms en total)
-- `0 ms`: el titular se revela por líneas con máscara (cada línea sube desde `translateY(100%)` dentro de un contenedor con `overflow: clip`), 600 ms, escalonado 80 ms.
-- `200 ms`: subtítulo con `opacity` + `translateY(12px)`.
-- `350 ms`: pareja de CTA y chip.
-- `0–700 ms` en paralelo: el visual entra con `scale(1.06)→1` (foto) o `translateY(24px)→0` (producto).
+| Nivel | Qué incluye | JS de movimiento inicial |
+|---|---|---|
+| **1 · Sutil** | Solo CSS nativo: scroll-driven animations, View Transitions, `@starting-style` | 0–2 KB |
+| **2 · Dinámico** ⭐ | Nivel 1 + **AOS** (`data-aos`) en todas las páginas + **Motion** (antes Framer Motion) para entradas y salidas, gestos, escaparate y transiciones | ≤25 KB gzip |
+| **3 · Cinematográfico** | Nivel 2 + **GSAP ScrollTrigger** (secciones fijadas, líneas de tiempo, scroll horizontal) + **Lenis** (scroll suave) + división de texto | ≤60 KB gzip; GSAP solo en las páginas que lo usan, con `import()` dinámico |
+
+**Stack aprobado** (usa estas y no equivalentes; cada una suma su peso al presupuesto D de `arch-web`):
+
+| Necesidad | Librería | Cómo se integra |
+|---|---|---|
+| Aparición al hacer scroll | **AOS** (API `data-aos`) | Ver "AOS integrado" abajo |
+| Entradas, salidas, gestos, presencia, elemento compartido | **Motion** (`motion`) | React/Next: `motion/react` con `LazyMotion` + `m` y `domAnimation` cargado aparte; `AnimatePresence` para salidas (cambio de pieza, menús, toasts, páginas); `layoutId` para elemento compartido; `useScroll` + `useTransform` para efectos ligados al scroll; `MotionConfig reducedMotion="user"`. Vue/Nuxt: `motion-v`. Astro o HTML: `animate`, `scroll` e `inView` de `motion`. |
+| Secciones fijadas, timelines, scroll horizontal | **GSAP + ScrollTrigger** | `gsap.matchMedia()` para separar escritorio, móvil y `prefers-reduced-motion`; `ScrollTrigger.refresh()` tras cargar imágenes; limpiar al desmontar. |
+| Scroll suave | **Lenis** | `lerp: 0.1`, `autoRaf: true`, sin suavizado en táctil, desactivado con `prefers-reduced-motion`; anclas con `lenis.scrollTo(el, { offset: -altoHeader })`; con GSAP: `lenis.on('scroll', ScrollTrigger.update)`. Mantiene la barra de scroll, el teclado y la búsqueda del navegador. |
+| Texto por líneas o letras | **GSAP SplitText** (o máscara CSS en nivel 2) | El texto original queda accesible (`aria-label` en el contenedor). |
+| Carruseles | **Embla Carousel** | Con `scroll-snap` como respaldo sin JS. |
+| Ilustraciones o iconos animados | **dotLottie** (`@lottiefiles/dotlottie-web`) | Carga al entrar en vista; nunca en el hero ni como LCP. |
+| Listas que se reordenan (filtros, carrito) | **AutoAnimate** (`@formkit/auto-animate`) | Una línea por lista. |
+
+**AOS integrado** (por defecto en niveles 2 y 3):
+- Misma API que AOS: `data-aos="fade-up|fade-down|fade-left|fade-right|fade|zoom-in|zoom-out|slide-up|flip-up|reveal"`, `data-aos-delay`, `data-aos-duration`, `data-aos-mirror` (anima también al salir y se revierte al volver).
+- Implementación nativa por defecto: `IntersectionObserver` + CSS, ≤1,5 KB y sin dependencias. Solo si el usuario pide el paquete `aos` (v2.3.4, ~14 KB, sin mantenimiento activo): `AOS.init({ offset: 80, duration: 600, easing: 'ease-out-cubic', mirror: true, disable: () => matchMedia('(prefers-reduced-motion: reduce)').matches })` y su CSS limitado a `.js` para no ocultar contenido.
+- Uso: un `data-aos` por bloque, no por cada elemento; escalonado con `data-aos-delay` de 60 ms en máx. 4 elementos; nunca en el hero ni en el LCP (el hero tiene su secuencia propia); el texto de lectura no lleva `mirror`.
+  ```html
+  <!-- en <head>: oculta solo si el JS arranca; si no arranca en 2 s, todo se muestra -->
+  <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.aosReady)document.documentElement.classList.remove('js')},2000)</script>
+  ```
+  ```css
+  .js [data-aos]{opacity:0;transition:opacity var(--aos-dur,600ms) var(--ease-emphasized),transform var(--aos-dur,600ms) var(--ease-emphasized),clip-path var(--aos-dur,600ms) var(--ease-emphasized);transition-delay:var(--aos-delay,0ms)}
+  .js [data-aos="fade-up"]{transform:translateY(24px)} .js [data-aos="fade-left"]{transform:translateX(24px)} .js [data-aos="zoom-in"]{transform:scale(.94)} .js [data-aos="reveal"]{clip-path:inset(100% 0 0 0)}
+  .js [data-aos].aos-animate{opacity:1;transform:none;clip-path:inset(0)}
+  @media (prefers-reduced-motion:reduce){.js [data-aos]{opacity:1;transform:none;clip-path:none;transition:none}}
+  /* fade-down, fade-right, zoom-out, slide-up y flip-up siguen el mismo patrón con su transform inicial */
+  ```
+  ```js
+  const io = new IntersectionObserver((entries) => entries.forEach(({ target: el, isIntersecting }) => {
+    const mirror = el.hasAttribute('data-aos-mirror');
+    if (isIntersecting) { el.classList.add('aos-animate'); if (!mirror) io.unobserve(el); }
+    else if (mirror) el.classList.remove('aos-animate');
+  }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-aos]').forEach((el) => {
+    el.style.setProperty('--aos-delay', (el.dataset.aosDelay || 0) + 'ms');
+    if (el.dataset.aosDuration) el.style.setProperty('--aos-dur', el.dataset.aosDuration + 'ms');
+    io.observe(el);
+  });
+  window.aosReady = true;
+  ```
+
+**Reglas comunes:** anima solo `transform`, `opacity` y `clip-path` (este último en cortinas y revelados). Mejora progresiva: sin JS o sin soporte, todo el contenido se ve en su sitio. El elemento LCP (imagen o titular del hero) nunca empieza en `opacity: 0`.
+
+**1. Carga: secuencia de entrada del hero** (≤600 ms en total; nunca retrasa la lectura ni el primer clic)
+- `0 ms`: el titular se revela por líneas con máscara (cada línea sube desde `translateY(100%)` dentro de un contenedor con `overflow: clip`), 450 ms, escalonado 60 ms.
+- `120 ms`: subtítulo con `opacity` + `translateY(12px)`.
+- `200 ms`: pareja de CTA y chip; los botones son clicables desde el primer instante.
+- `0–500 ms` en paralelo: el visual entra con `scale(1.04)→1` (foto) o `translateY(16px)→0` (producto).
+- Solo en la primera visita de la sesión; al volver a la home desde otra página, el hero aparece directamente.
 
 **2. Scroll: entrada y salida, en ambos sentidos**
 - Ligadas a la posición (scroll-driven), así que al volver a subir se revierten solas.
@@ -257,7 +355,10 @@ Entrega `styles/tokens.css` completo:
   ```
 
 **3. Cortinas**
-- **Entre páginas** (View Transitions; en multipágina `@view-transition { navigation: auto; }`): un panel del color de marca cubre de abajo arriba (300–400 ms, `--ease-curtain`), cambia la página y se retira hacia arriba (300–400 ms). Total ≤800 ms. Variante sobria: fundido cruzado + elemento compartido (la foto del producto viaja de la tarjeta a la ficha con `view-transition-name`). Solo al cambiar de página; nunca en anclas, pestañas ni filtros.
+- **Entre páginas** (View Transitions; en multipágina `@view-transition { navigation: auto; }`), con la página siguiente ya precargada (ver presupuesto D de `arch-web`):
+  - **Por defecto, fundido rápido:** 180–220 ms de fundido cruzado + elemento compartido (la foto del producto viaja de la tarjeta a la ficha con `view-transition-name`).
+  - **Cortina de marca** solo si el estilo la pide: un panel del color de marca cubre y se retira en ≤450 ms en total (`--ease-curtain`). Se omite si la página nueva no está lista: nunca una cortina tapando una carga.
+  - Solo al cambiar de página; nunca en anclas, pestañas ni filtros. Los saltos a secciones de la misma página usan `scroll-behavior: smooth` con `scroll-margin-top` igual al alto del header.
 - **De imagen:** revelado con `clip-path` al entrar en vista (ver punto 2).
 - **De sección:** la sección siguiente sube y tapa a la anterior, que queda `sticky` debajo. Máx. 2 por página.
 - **Footer cortina** (opcional, si el footer ocupa ≤60svh): el footer está fijo detrás y se descubre al llegar al final.
@@ -268,7 +369,7 @@ Entrega `styles/tokens.css` completo:
 - Escaparate del hero: 500–700 ms entre piezas; la saliente se va antes de que entre la nueva; sin cortes bruscos ni efectos 3D.
 - Header que se oculta al bajar y reaparece con fondo translúcido al subir; barra de progreso de lectura solo en artículos largos.
 
-**Prohibido:** scroll-jacking o "smooth scroll" que secuestra la rueda, animar todo, rebotes, más de 10 elementos animándose a la vez, cortina en cada clic, transiciones de más de 800 ms, contenido que tarda más de 400 ms en aparecer al entrar en vista.
+**Prohibido:** scroll-jacking (bloquear la rueda, cambiar su dirección o saltar secciones a la fuerza); el scroll suave solo con Lenis configurado como en el stack; animar todo, rebotes, más de 10 elementos animándose a la vez, cortina en cada clic, transiciones entre páginas de más de 450 ms, contenido que tarda más de 400 ms en aparecer al entrar en vista.
 
 **Obligatorio con `prefers-reduced-motion: reduce`:** sin cortinas (como mucho un fundido de 150 ms), sin parallax, sin secciones fijadas ni salidas; el contenido aparece directamente.
 ```css
@@ -297,7 +398,7 @@ Entrega `styles/tokens.css` completo:
 
 - **Mobile-first real:** diseña primero para `360px`, luego escala con `clamp()`, Grid/Flex fluido y áreas táctiles mínimas de `44×44px` en botones y enlaces.
 - **Accesibilidad obligatoria:** foco visible (`:focus-visible`) en navegación por teclado, contraste WCAG AA y etiquetas semánticas claras.
-- **Web responsable (rendimiento):** imágenes optimizadas (WebP/AVIF con `width`/`height`) y cero scripts o fuentes de relleno innecesarios.
+- **Web responsable (rendimiento):** cumple el presupuesto D de `arch-web` (LCP ≤2,0 s, JS inicial ≤120 KB, imagen del hero ≤200 KB). Imágenes AVIF/WebP responsivas con `width`/`height`, máx. 2 familias tipográficas en woff2 de subconjunto, cero scripts o fuentes de relleno, y librerías solo del stack aprobado, del nivel elegido y dentro del presupuesto.
 
 ## Checklist anti-diseño genérico de IA
 
@@ -305,7 +406,8 @@ Rechaza y sustituye:
 - Degradados morado/azul o brillos neón sin justificación de marca.
 - `#000`/`#FFF` puros cuando un neutro tintado funciona.
 - Fuente por defecto sin justificar (Inter/Roboto "porque sí").
-- `card-soup`: tarjeta con borde + sombra + radio grande para cada elemento (el único resumen bento permitido no cuenta).
+- `card-soup`: tarjeta con borde + sombra + radio grande para cada elemento (el resumen bento y la tarjeta de producto en cristal no cuentan).
+- Tarjetas de producto con borde de 1 px, cristal sobre fondo plano (sin manchas de luz detrás) o degradados ajenos a la paleta.
 - Diseño sin estilo declarado o sin rasgo firma; mezclar más de 2 estilos del catálogo.
 - Copiar logos, imágenes, textos, layouts exactos o fuentes propietarias de Apple, Google, Samsung u otra marca.
 - Hero centrado + rejilla de 3 tarjetas idénticas con el mismo icono.
@@ -315,9 +417,13 @@ Rechaza y sustituye:
 - Bordes redondeados distintos en cada componente.
 - Botón secundario como texto subrayado, o pareja de CTA con formas o altos distintos.
 - Menú que solo salta a anclas de la misma página; entradas sin submenú cuando hay subpáginas; enlaces del menú que llevan a páginas inexistentes.
-- Web estática sin movimiento, o al revés: todo animado, cortinas en cada clic y transiciones de más de 800 ms.
+- Web estática sin movimiento, o al revés: todo animado, cortinas en cada clic y transiciones entre páginas de más de 450 ms.
+- Entrada lenta: hero de más de 200 KB, PNG sin convertir, fuentes de 3+ familias, contenido pintado con `fetch` en el navegador o páginas en blanco mientras cargan.
 - Contenido oculto hasta que carga el JS; LCP que empieza invisible.
+- Controles decorativos: icono de búsqueda, carrito, tema o idioma que no hace nada; botones con `href="#"` o "próximamente".
 - Textos de negocio escritos a mano dentro de los componentes en vez de salir de datos.
+- Hero escaparate estático: producto inmóvil sin luz ni profundidad, cambio de pieza con un simple fundido teniendo capa cinematográfica disponible.
+- PNG con restos de fondo, halos o sombra pintada que no encaja con el fondo de la web.
 - Producto encerrado en tarjeta, marco, cápsula o panel en el hero; foto con fondo de estudio cuadrado cuando hay PNG recortado.
 - Recuadros vacíos o mensajes "sube tu imagen" visibles en la web pública.
 - Lorem ipsum o nombres clónicos.
