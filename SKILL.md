@@ -56,7 +56,7 @@ Siguiente: <paso siguiente> · ¿Continúo?
 
 Entrega en un solo turno, en este orden, en **≤80 líneas** (tablas y listas, sin prosa):
 
-**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos.
+**A. Visual:** mapa de páginas, componentes reutilizables, tokens de diseño (color, tipografía, espaciado), mobile-first. Landing de máx. 6 secciones: el contenido extra va a páginas propias o a patrones horizontales (carrusel con `scroll-snap`, tabs); nunca scroll infinito. Formularios de más de 5 campos, por pasos. Si se venden objetos: hero escaparate (producto grande en PNG transparente, sin cajas, rotación de 3–5 piezas) y pedir al usuario las imágenes en PNG recortado.
 
 **B. Técnico:** stack (1 línea de justificación por elección), modelo de datos, rutas/endpoints, árbol de carpetas.
 

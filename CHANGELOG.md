@@ -3,6 +3,17 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+- `vibe-ui-designer`: patrón **hero escaparate de producto**: objeto grande en PNG/WebP transparente sin tarjetas ni marcos, texto mínimo orientado a la compra y rotación automática de 3–5 piezas con pausa, contador y soporte de `prefers-reduced-motion`.
+- `vibe-ui-designer`: recomendación al usuario de preparar los productos en PNG recortado (mín. 2000 px) antes de construir.
+- `arch-web`: el blueprint pide el hero escaparate y las imágenes en PNG cuando la web vende objetos.
+
+### Cambiado
+- Sin imagen, el hero pasa a ser tipográfico: prohibidos los recuadros vacíos y los avisos "sube tu imagen" en la web pública.
+- El checklist distingue el slider de banners antiguo (prohibido) del escaparate de producto (permitido).
+
 ## [1.0.0] - 2026-12-18
 
 ### Añadido

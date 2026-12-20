@@ -26,6 +26,10 @@ Con las respuestas y el rubro de `STATE.md`:
 1. **Elige 1 estilo del catálogo** (abajo) según rubro, público y objetivo. Puedes combinar máx. 2: uno base y otro de acento.
 2. **Define 1 rasgo firma**: el elemento que hará reconocible la web (ej.: titular gigante a sangre, banda oscura cinematográfica, forma recurrente, fotografía con tratamiento propio). Se repite con disciplina en toda la web.
 3. Regístralos en `STATE.md` (`Estilo: <base> [+ acento] · Rasgo firma: ...`). Los pasos 2–7 aplican los valores de ese estilo.
+4. **Si la web vende objetos**, recomienda al usuario, en 1 línea y antes de construir:
+   ```
+   📦 Para el escaparate, prepara cada producto en PNG con fondo transparente, recortado, mín. 2000 px en el lado largo, misma luz y ángulo en todos. La web los publicará optimizados en WebP/AVIF.
+   ```
 
 > **Por que importa:** Un estilo elegido por necesidad del cliente y un rasgo firma constante dan identidad propia en lugar de una plantilla neutra.
 
@@ -93,6 +97,23 @@ Inspirados en los **principios** de los mejores sitios de producto (Apple, Googl
   - **Capítulos con ritmo:** alterna bandas (claro ↔ oscuro o `--color-bg` ↔ `--color-bg-alt`) para marcar cada tema; en páginas de producto, sub-navegación sticky con las secciones.
   - **Resumen tipo bento:** una grilla de módulos de distintos tamaños está permitida solo para resumir características, una por página y como su único nivel de elevación.
   - **Precisión:** todo alineado a la grilla, márgenes ópticos en titulares grandes, iconos del mismo trazo y cifras con `font-variant-numeric: tabular-nums` en tablas y precios.
+
+### Hero escaparate de producto (obligatorio si la web vende objetos)
+
+El hero es una vitrina, no un bloque de texto con una caja al lado.
+- **Producto libre, sin contenedor:** PNG/WebP transparente directamente sobre el fondo de la sección. Prohibido meterlo en tarjeta, marco, cápsula, borde, radio o panel con otro fondo. Solo se permite una sombra de suelo suave bajo el objeto.
+- **Escala de vitrina:** el producto ocupa 55–70 % del alto del hero en escritorio y ≥45 % en móvil; puede romper la grilla y solapar el titular (titular detrás, producto delante).
+- **Texto mínimo y orientado a vender:** nombre de la pieza (≤5 palabras), 1 línea de valor o precio, 1 CTA primario de compra ("Comprar", "Ver pieza") + 1 enlace secundario. Nada más en pantalla.
+- **Rotación de productos, una pieza por pantalla:**
+  - 3–5 productos que pasan solos cada 5–6 s con fundido + leve desplazamiento o escala del objeto; nombre, precio y CTA cambian con él.
+  - Fondo plano del color de marca; opcionalmente un tinte suave propio de cada pieza que transiciona con ella.
+  - Indicador discreto: contador `01 / 04` y una línea de progreso fina. Sin flechas gruesas, sin puntos grandes, sin textos superpuestos al objeto.
+  - Se pausa con hover, foco, pestaña oculta y con un botón de pausa visible (WCAG 2.2.2). Deslizable con el dedo en móvil y con flechas de teclado.
+  - Con `prefers-reduced-motion`: no avanza solo; muestra el primer producto y controles manuales.
+- **Rendimiento:** la primera pieza con `fetchpriority="high"` y sin `lazy` (es el LCP); las demás `loading="lazy"`. Formato servido WebP/AVIF con alfa y `width`/`height` fijos.
+- **Sin imagen todavía:** el hero se vuelve tipográfico (titular grande + CTA). Nunca un recuadro vacío ni avisos tipo "Sube tu imagen" en la web pública; esos mensajes van solo en el panel de administración.
+
+> **Por que importa:** Un objeto grande, recortado y sin cajas alrededor se percibe como producto premium y lleva la mirada directo a la compra.
 
 > **Por que importa:** Un espaciado con escala y proporción fija, menos elementos y páginas cortas hacen que el diseño se perciba ordenado, moderno y fácil de recorrer.
 
@@ -167,6 +188,7 @@ Entrega `styles/tokens.css` completo:
   - Header que se compacta y gana fondo al bajar; barra de progreso de lectura solo en artículos largos.
   - Imágenes: escala `1.04→1` o parallax ≤10 % solo en el hero o en una imagen protagonista.
   - Carruseles horizontales con `scroll-snap` y desplazamiento suave, controlables con flechas y teclado.
+  - Escaparate del hero: transición de 500–700 ms entre piezas (`opacity` + `translateX/Y` o `scale 0.96→1`), la saliente se va antes de que entre la nueva; nunca cortes bruscos ni efectos 3D.
 - Prohibido: scroll-jacking (secuestrar la rueda), animar todo, rebotes, contenido que tarda más de 400 ms en aparecer.
 - Obligatorio:
   ```css
@@ -180,7 +202,7 @@ Entrega `styles/tokens.css` completo:
 - Prohibido diseñar con "Lorem ipsum" o nombres clónicos ("John Doe", "Acme", "Producto 1"): usa textos reales del negocio o verosímiles.
 - Antes de aprobar el CSS, prueba cada vista con:
   1. un título el doble de largo de lo previsto;
-  2. un dato ausente (sin imagen, sin precio, sin descripción);
+  2. un dato ausente (sin imagen, sin precio, sin descripción): sin imagen, el bloque se adapta (hero tipográfico, ficha sin hueco), nunca muestra un recuadro vacío;
   3. un estado vacío (lista sin elementos, con mensaje y acción).
 - Si algo se rompe, corrige tokens o layout antes del cierre.
 
@@ -211,10 +233,12 @@ Rechaza y sustituye:
 - Párrafos centrados de más de 2 líneas.
 - Emojis como iconos o iconos en círculos pastel.
 - Bordes redondeados distintos en cada componente.
+- Producto encerrado en tarjeta, marco, cápsula o panel en el hero; foto con fondo de estudio cuadrado cuando hay PNG recortado.
+- Recuadros vacíos o mensajes "sube tu imagen" visibles en la web pública.
 - Lorem ipsum o nombres clónicos.
 
 Y el aspecto de plantilla antigua (WordPress 2016):
-- Slider automático en el hero, sidebar con widgets, "Leer más" repetido en cada bloque.
+- Slider de banners con flechas grandes, puntos y textos encima, sin pausa (el escaparate de producto del Paso 4 sí está permitido), sidebar con widgets, "Leer más" repetido en cada bloque.
 - Botones con degradado, sombra o biselado; secundario idéntico al primario.
 - Espaciados inconsistentes o fuera de escala; secciones pegadas sin aire.
 - Página eterna con 10+ secciones apiladas; catálogos con scroll infinito.
