@@ -1,0 +1,98 @@
+<!-- Tarjeta de producto en cristal · vibe-ui-designer.
+  Requiere tokens.css (+ aos-nativo para la entrada). Plantilla: genera cada <li> desde la capa de contenido
+  (nombre, material, precio, imagen, color de la pieza en --tint); nunca escribas los textos a mano. -->
+<section class="catalogo">
+  <div class="catalogo__luces" aria-hidden="true"><span></span><span></span><span></span></div>
+  <ul class="catalogo__grilla" role="list">
+    <li>
+      <a class="isla" href="/piezas/vasija-terracota-alta" style="--tint: #B5532A" data-aos="fade-up" data-aos-delay="0">
+        <div class="isla__media">
+          <img src="/img/vasija-640.avif" srcset="/img/vasija-320.avif 320w, /img/vasija-640.avif 640w, /img/vasija-960.avif 960w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw" width="640" height="800"
+               loading="lazy" decoding="async" alt="Vasija de terracota alta">
+          <span class="isla__sombra" aria-hidden="true"></span>
+        </div>
+        <p class="isla__meta">01 · Arcilla roja bruñida</p>
+        <h3 class="isla__nombre">Vasija Terracota Alta</h3>
+        <p class="isla__precio">$ 185.000</p>
+        <span class="isla__reflejo" aria-hidden="true"></span>
+      </a>
+    </li>
+    <!-- …un <li> por producto, con data-aos-delay 0/60/120/180 por fila -->
+  </ul>
+</section>
+
+<style>
+  .catalogo { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section-pad); }
+  /* Manchas de luz de la paleta: sin ellas el cristal no se ve. */
+  .catalogo__luces span { position: absolute; z-index: -1; width: 45vw; aspect-ratio: 1; border-radius: 50%;
+    filter: blur(90px); opacity: .35; animation: deriva 40s ease-in-out infinite alternate; }
+  .catalogo__luces span:nth-child(1) { background: var(--color-accent); top: -10%; left: -10%; }
+  .catalogo__luces span:nth-child(2) { background: color-mix(in oklab, var(--color-text) 60%, var(--color-bg)); top: 30%; right: -15%; animation-delay: -12s; }
+  .catalogo__luces span:nth-child(3) { background: var(--color-bg-alt); bottom: -20%; left: 30%; animation-delay: -24s; }
+  @keyframes deriva { to { transform: translate(6vw, 4vh) scale(1.1); } }
+
+  .catalogo__grilla { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); list-style: none; }
+  .catalogo__grilla > li { content-visibility: auto; contain-intrinsic-size: auto 440px; }
+
+  .isla { --pad: var(--space-3); position: relative; display: grid; gap: var(--space-1); padding: var(--pad);
+    border-radius: var(--radius-card); overflow: hidden; color: var(--color-text); text-decoration: none;
+    background: linear-gradient(160deg, color-mix(in oklab, var(--tint) 22%, transparent), transparent 65%), var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%); backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 30px 60px -30px color-mix(in oklab, var(--tint) 45%, transparent); }
+  .isla::before { content: ""; position: absolute; inset: 0; background: var(--glass-bg-hover); opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out); pointer-events: none; }
+  .isla:hover::before, .isla:focus-visible::before { opacity: 1; }
+  .isla:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+
+  .isla__media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5;
+    border-radius: calc(var(--radius-card) - var(--pad)); }
+  .isla__media img { position: relative; z-index: 1; width: 78%; height: auto; object-fit: contain;
+    transition: transform var(--dur-base) var(--ease-out); }
+  .isla__sombra { position: absolute; bottom: 8%; width: 60%; height: 8%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / .35), transparent);
+    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+  .isla:hover .isla__media img, .isla:focus-visible .isla__media img { transform: translateY(-6px) scale(1.03); }
+  .isla:hover .isla__sombra, .isla:focus-visible .isla__sombra { transform: scale(.9); opacity: .7; }
+
+  .isla__meta { margin: var(--space-2) 0 0; font-size: var(--text-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
+  .isla__nombre { margin: 0; font-family: var(--font-heading); font-size: var(--text-xl); line-height: 1.15; }
+  .isla__precio { margin: 0; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+
+  .isla__reflejo { position: absolute; inset: -40%; pointer-events: none; opacity: 0;
+    background: radial-gradient(240px circle at center, rgb(255 255 255 / .14), transparent 60%);
+    transform: translate(var(--rx, 0px), var(--ry, 0px)); transition: opacity var(--dur-base) var(--ease-out); }
+  .isla:hover .isla__reflejo { opacity: 1; }
+
+  /* Respaldo sin desenfoque */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .isla { background: linear-gradient(160deg, color-mix(in oklab, var(--tint) 22%, transparent), transparent 65%), var(--color-surface); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .isla { -webkit-backdrop-filter: none; backdrop-filter: none;
+      background: linear-gradient(160deg, color-mix(in oklab, var(--tint) 22%, transparent), transparent 65%), var(--color-surface); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .catalogo__luces span { animation: none; }
+    .isla__media img, .isla__sombra, .isla::before { transition: none; }
+    .isla__reflejo { display: none; }
+  }
+</style>
+
+<script type="module">
+  // Reflejo que sigue al cursor (solo ratón, sin "reducir movimiento").
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let pendiente = null;
+    document.addEventListener('pointermove', (e) => {
+      const isla = e.target.closest?.('.isla');
+      if (!isla || pendiente) return;
+      pendiente = requestAnimationFrame(() => {
+        const r = isla.getBoundingClientRect();
+        isla.style.setProperty('--rx', `${e.clientX - r.left - r.width / 2}px`);
+        isla.style.setProperty('--ry', `${e.clientY - r.top - r.height / 2}px`);
+        pendiente = null;
+      });
+    }, { passive: true });
+  }
+</script>

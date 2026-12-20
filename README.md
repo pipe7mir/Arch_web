@@ -1,6 +1,6 @@
 # Arch_web
 
-![Versión](https://img.shields.io/badge/versión-1.0.0-1C2B36) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1C2B36) ![Compatible](https://img.shields.io/badge/compatible-Claude%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor%20%C2%B7%20ChatGPT-B84F1F)
+![Versión](https://img.shields.io/badge/versión-1.1.0-1C2B36) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1C2B36) ![Compatible](https://img.shields.io/badge/compatible-Claude%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Cursor%20%C2%B7%20ChatGPT-B84F1F)
 
 Skill para asistentes de IA (Claude, Gemini, ChatGPT, Cursor, Antigravity) que convierte el "vibe coding" en un proceso ordenado: te lleva **de la idea al despliegue en 5 fases**, con seguridad OWASP, rate limiting, Lighthouse 90+ y SEO listo para Google, gastando el mínimo de tokens.
 
@@ -112,6 +112,8 @@ Enlaza ambas en `~/.gemini/config/skills/` (skills globales de Antigravity CLI e
 
 Comprime por separado la raíz del repo (`arch-web.zip`) y `companions/vibe-ui-designer` (`vibe-ui-designer.zip`) → Configuración → Capacidades → Skills → Subir cada zip.
 
+Cada `SKILL.md` es corto y el asistente abre `references/` y `assets/` solo cuando la fase los necesita. Mantén las carpetas juntas: no copies solo el `SKILL.md`.
+
 ### Gemini CLI
 
 En el `GEMINI.md` de tu proyecto (usa la ruta absoluta donde clonaste el repo):
@@ -157,8 +159,13 @@ Formato del snapshot de progreso: [`examples/STATE.example.md`](examples/STATE.e
 
 ```
 Arch_web/
-├── SKILL.md                              Skill principal (arch-web)
-├── companions/vibe-ui-designer/SKILL.md  Skill compañera de diseño
+├── SKILL.md                              Skill principal (arch-web): el flujo
+├── references/                           Detalle por fase: funcionalidades, rendimiento, OWASP, QA, SEO
+├── assets/                               Código listo: Speculation Rules
+├── companions/vibe-ui-designer/
+│   ├── SKILL.md                          Skill compañera de diseño: el flujo
+│   ├── references/                       Estilos, composición, hero, componentes, movimiento, checklist
+│   └── assets/                           Código listo: tokens.css, AOS nativo, WhatsApp, tema, tarjeta de cristal
 ├── prompts/quick-start.md                Versión compacta para chats web (<200 palabras)
 ├── examples/STATE.example.md             Ejemplo de snapshot de progreso
 ├── install.sh                            Instalador local (Claude / Antigravity)

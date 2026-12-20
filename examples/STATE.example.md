@@ -11,7 +11,7 @@
 ## Decisiones
 - Stack: Next.js + Postgres (Supabase) + Vercel.
 - Auth: cookies HttpOnly/Secure/SameSite=Lax, Argon2id.
-- Diseño: tokens `--color-primary #2F5D50`, fuente Inter, base 8 px.
+- Diseño: `styles/tokens.css` · Fraunces (titulares, calidez de taller) + Source Sans 3 (texto legible) · base 8 px.
 - Imágenes: AVIF/WebP vía `next/image`.
 - Rate limiting: aplica — middleware Next.js + Upstash: `/api/login` 5/min por IP, `/api/reservas` 10/min por usuario, `/api/contacto` 3/min por IP.
 - Funcionalidades: reservas, cuenta de alumno, cambio de tema, WhatsApp, búsqueda (quitada el 2026-12-15: pocas páginas).

@@ -1,0 +1,24 @@
+/* AOS nativo · misma API que AOS (data-aos, data-aos-delay, data-aos-duration, data-aos-mirror).
+   Requiere tokens.css (--ease-emphasized) y aos-head.html. */
+.js [data-aos] {
+  opacity: 0;
+  transition:
+    opacity var(--aos-dur, 600ms) var(--ease-emphasized, ease-out),
+    transform var(--aos-dur, 600ms) var(--ease-emphasized, ease-out),
+    clip-path var(--aos-dur, 600ms) var(--ease-emphasized, ease-out);
+  transition-delay: var(--aos-delay, 0ms);
+}
+.js [data-aos="fade-up"]    { transform: translateY(24px); }
+.js [data-aos="fade-down"]  { transform: translateY(-24px); }
+.js [data-aos="fade-left"]  { transform: translateX(24px); }
+.js [data-aos="fade-right"] { transform: translateX(-24px); }
+.js [data-aos="zoom-in"]    { transform: scale(.94); }
+.js [data-aos="zoom-out"]   { transform: scale(1.06); }
+.js [data-aos="slide-up"]   { transform: translateY(64px); }
+.js [data-aos="flip-up"]    { transform: perspective(1200px) rotateX(-12deg); transform-origin: bottom; }
+.js [data-aos="reveal"]     { opacity: 1; clip-path: inset(100% 0 0 0); }
+.js [data-aos].aos-animate  { opacity: 1; transform: none; clip-path: inset(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-aos] { opacity: 1; transform: none; clip-path: none; transition: none; }
+}

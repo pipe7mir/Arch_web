@@ -3,7 +3,7 @@
 Todos los cambios relevantes de este proyecto se documentan aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.1.0] - 2026-12-20
 
 ### Añadido
 - **Botón flotante de WhatsApp por defecto**: abajo a la derecha, color disruptivo, entrada y una sola pulsación, píldora con texto al pasar el ratón, mensaje prellenado según la página y convivencia con cookies, menús y teclado móvil. `arch-web` pide el número en la Fase 1.
@@ -30,6 +30,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `arch-web`: el blueprint pide el hero escaparate y las imágenes en PNG cuando la web vende objetos.
 
 ### Cambiado
+- **Estructura más ligera:** cada `SKILL.md` queda como flujo corto y el detalle pasa a `references/`, que el asistente lee solo cuando la fase lo necesita. Las instrucciones que se cargan siempre bajan de unas 10.500 a unas 3.800 palabras.
+- **Código listo en `assets/`:** `tokens.css` (claro y oscuro con contraste AA), AOS nativo (`aos-head.html`, `aos-nativo.css`, `aos-nativo.js`), botón flotante de WhatsApp, cambio de tema sin parpadeo, tarjeta de producto en cristal y Speculation Rules.
+- `quick-start.md` actualizado con modos, paleta de 3 colores, funcionalidades, WhatsApp, movimiento y presupuesto.
+
+### Corregido
+- `vibe-ui-designer` prometía "≤3 turnos" con 8 pasos; ahora 2 turnos en automático y 3–4 en guiado.
+- Referencias a "pasos 2–7" cuando ya eran 8; doble línea "Por que importa" en el Paso 4; líneas "Por que importa" que faltaban en las secciones B y C1 del blueprint.
+- QA con CLS <0,1 frente al presupuesto ≤0,05, y anchos de prueba 1280 frente a 1440 px.
+- Subtítulo del hero ≤20 palabras en un sitio y ≤15 en otro; secundario descrito como "enlace" en composición.
+- Tokens de cristal del tema claro con valores del oscuro.
+- `STATE.example.md` usaba Inter sin justificar.
 - Paleta obligatoria de **3 colores base**: base 1 (60 %), base 2 (30 %) y disruptivo (10 %); los tonos derivados no cuentan y los colores extra solo si el usuario los pide.
 - Las librerías de movimiento pasan de evitarse a usarse desde un stack aprobado según el nivel; el scroll suave se permite solo con Lenis configurado.
 - Movimiento más ágil: entrada del hero ≤600 ms y solo en la primera visita, transición entre páginas por defecto en fundido de 200 ms, cortina de marca opcional ≤450 ms y nunca tapando una carga.
@@ -72,6 +83,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Skill inicial `vibe-web-architect`: ciclo de 5 fases, reglas de ahorro de tokens, `STATE.md`, OWASP Top 10 (2025), Lighthouse 90+ e indexación en Google.
 - `prompts/quick-start.md` y `examples/STATE.example.md`.
 
+[1.1.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.1.0
 [1.0.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v1.0.0
 [0.3.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.3.0
 [0.2.0]: https://github.com/pipe7mir/Arch_web/releases/tag/v0.2.0

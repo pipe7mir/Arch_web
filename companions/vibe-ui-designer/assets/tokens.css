@@ -1,0 +1,45 @@
+/* tokens.css — plantilla de vibe-ui-designer.
+   Sustituye los valores por los del estilo elegido. Paleta: 3 colores base 60-30-10.
+   base 1 = --color-bg (60 %) · base 2 = --color-text (30 %) · disruptivo = --color-accent (10 %).
+   Todo lo demás son derivados y no cuenta como color nuevo. */
+:root {
+  color-scheme: light;
+  /* color */
+  --color-bg: #F7F5F0;  --color-bg-alt: #EFEBE3;  --color-surface: #FBFAF7;  --color-text: #1C2B36;
+  --color-text-muted: color-mix(in oklab, var(--color-text) 72%, var(--color-bg));
+  --color-line: #DDD6CA;  --color-accent: #B84F1F;  --color-accent-hover: #963F17;  --color-on-accent: #FFFFFF;
+  /* tipografía (fluida) */
+  --font-heading: "Fraunces", serif;  --font-body: "Source Sans 3", sans-serif;
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-xl: clamp(1.563rem, 1.3rem + 1.2vw, 2rem);  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --tracking-display: -0.03em;  --leading-display: 1.08;  --leading-body: 1.6;  --measure: 65ch;
+  /* espacio (base 8 px; prohibido cualquier valor fuera de la escala) */
+  --space-0: 0.25rem;  --space-1: 0.5rem;  --space-1h: 0.75rem;  --space-2: 1rem;  --space-3: 1.5rem;
+  --space-4: 2rem;  --space-6: 3rem;  --space-8: 4rem;  --space-12: 6rem;  --space-16: 8rem;
+  --section-pad: clamp(4rem, 8vw, 7rem);  --container: 1240px;  --gutter: clamp(1rem, 4vw, 2.5rem);
+  /* botones (3 niveles, mismas medidas, píldora) */
+  --btn-h: 48px;  --btn-h-sm: 40px;  --btn-pad-x: 1.5em;  --btn-radius: 999px;
+  --btn-secondary-border: 1.5px solid var(--color-accent);  --btn-tonal-bg: var(--color-bg-alt);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text);
+  /* forma (1 solo nivel de elevación por pantalla) */
+  --border-hair: 1px solid var(--color-line);  --radius-sm: 6px;  --radius-md: 10px;  --radius-card: 20px;
+  --shadow-1: 0 1px 2px rgb(28 43 54 / .06), 0 4px 12px rgb(28 43 54 / .06);
+  /* cristal (tarjetas de producto) — tema claro */
+  --glass-bg: rgb(255 255 255 / .55);  --glass-bg-hover: rgb(255 255 255 / .70);  --glass-blur: 18px;
+  --glass-highlight: rgb(255 255 255 / .70);  --tint: var(--color-accent);
+  /* botón flotante de WhatsApp */
+  --fab-size: 56px;  --fab-offset: clamp(1rem, 3vw, 1.5rem);  --z-fab: 40;
+  /* movimiento */
+  --dur-fast: 150ms;  --dur-base: 220ms;  --dur-reveal: 450ms;  --dur-page: 200ms;  --dur-curtain: 220ms;  --stagger: 60ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);  --ease-emphasized: cubic-bezier(.16,1,.3,1);  --ease-curtain: cubic-bezier(.65,0,.35,1);
+}
+
+/* Tema oscuro: solo si "Cambio de tema" está incluido. La base 2 pasa a dominante.
+   Contrastes AA comprobados: texto/fondo 15,8:1 · acento/fondo 6,9:1 · fondo sobre acento 6,9:1. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #161512;  --color-bg-alt: #1F1D19;  --color-surface: #22201B;  --color-text: #F2EEE6;
+  --color-line: #34302A;  --color-accent: #E08A5A;  --color-accent-hover: #E9A47D;  --color-on-accent: #161512;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 4px 12px rgb(0 0 0 / .3);
+  --glass-bg: rgb(255 255 255 / .06);  --glass-bg-hover: rgb(255 255 255 / .10);  --glass-highlight: rgb(255 255 255 / .10);
+}

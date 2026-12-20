@@ -1,0 +1,19 @@
+<!-- Speculation Rules · arch-web (presupuesto D: cambio de página ≤300 ms).
+  Pégalo antes de </body> en webs multipágina. Precarga y prerenderiza las páginas internas
+  cuando el usuario pasa el ratón o empieza a tocar un enlace. Los navegadores sin soporte lo ignoran.
+  Excluye rutas con efectos (cerrar sesión, carrito, pago) y ajusta las rutas a tu web.
+  Con Next/Nuxt/Astro usa en su lugar el prefetch del framework (<Link>, prefetch). -->
+<script type="speculationrules">
+{
+  "prerender": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": ["/salir", "/logout", "/carrito*", "/checkout*", "/api/*", "/*\\?*"] } },
+        { "not": { "selector_matches": "[rel~=nofollow], [data-no-prerender]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+</script>
